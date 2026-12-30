@@ -268,7 +268,10 @@ def evaluate_model(
         batch = {k: v.to(device) for k, v in batch.items()}
         labels = batch["input_ids"].clone()
         labels[labels == pad_idx] = -100
-        loss = model(**batch, labels=labels).loss
+        if ON_TPU:  # same per-batch token-mean loss, in two halves
+            loss = split_loss(model, batch, labels, TPU_MICRO_SPLIT)
+        else:
+            loss = model(**batch, labels=labels).loss
         total_loss += loss.detach()
 
         evaluated_on_tokens += (batch["input_ids"] != pad_idx).sum().item() * world_size
