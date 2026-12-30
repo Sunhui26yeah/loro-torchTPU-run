@@ -1,0 +1,8 @@
+##### occurrence at 2026-12-30T22:07:56Z on local: gcloud compute tpus tpu-vm start issta-v5e1 --zone=us-south1-a
+$ gcloud compute tpus tpu-vm start issta-v5e1 --zone=us-south1-a
+ERROR: (gcloud.compute.tpus.tpu-vm.start) {
+  "code": 8,
+  "message": "There is no more capacity in the zone \"us-south1-a\"; you can try in another zone where Cloud TPU Nodes are offered (see https://cloud.google.com/tpu/docs/regions)"
+}
+(first try 22:04:51Z exit=1; retry about 22:07Z same message)
+
