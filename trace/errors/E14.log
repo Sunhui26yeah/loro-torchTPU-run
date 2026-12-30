@@ -1,0 +1,64 @@
+##### occurrence at 2026-12-30T17:56:19Z on tpu: bash scripts/tpu/run_tpu.sh smoke  (at 2ea8b02)
++ CUDA_VISIBLE_DEVICES=0
++ torchrun --standalone --nproc_per_node 1 run_c4.py --single_gpu --model_config configs/llama_60m.json --dtype bfloat16 --batch_size 128 --total_batch_size 512 --num_training_steps 10000 --save_every 1000 --eval_every 1000 --lr 0.01 --scheduler cosine_restart --warmup_steps 1000 --min_lr_ratio 0.1 --cosine_restart_freq 500 --lr_adjust_steps -1000 --weight_decay 0 --optimizer loro_adamw --loro_refresh all --loro_refresh_freq 500 --loro_scope all --loro_init xavier --loro_attn_rank 128 --loro_mlp_rank 128 --loro_type loro --loro_freq 500 --loro_lr_scaler -1 --num_training_steps 520 --eval_every 500
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798653371.715726    4096 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/loro/venv/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798653372.902785    4096 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798653372.904142    4096 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798653375.897792    4125 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/loro/venv/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798653377.194669    4125 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798653377.196107    4125 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+Traceback (most recent call last):
+  File "/home/user/loro/repo/run_c4.py", line 30, in <module>
+    from galore_torch import GaLoreAdamW, GaLoreAdamW8bit, GaLoreAdafactor
+  File "/home/user/loro/repo/galore_torch/__init__.py", line 1, in <module>
+    from .adafactor import Adafactor as GaLoreAdafactor
+  File "/home/user/loro/repo/galore_torch/adafactor.py", line 12, in <module>
+    from .galore_projector_tensor import GaLoreProjectorTensor
+  File "/home/user/loro/repo/galore_torch/galore_projector_tensor.py", line 2, in <module>
+    from tensorly.decomposition import tucker
+ModuleNotFoundError: No module named 'tensorly'
+E1230 17:56:18.604000 4096 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 4125) of binary: /home/user/loro/venv/bin/python3.11
+Traceback (most recent call last):
+  File "/home/user/loro/venv/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/loro/venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/user/loro/venv/lib/python3.11/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/user/loro/venv/lib/python3.11/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/user/loro/venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/user/loro/venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+run_c4.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-30_17:56:18
+  host      : t1v-n-5a2514ba-w-0.us-south1-a.c.huis-project-477518.internal
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 4125) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+
