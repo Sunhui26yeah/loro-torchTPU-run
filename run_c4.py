@@ -252,7 +252,7 @@ def evaluate_model(
 
     total_loss = total_loss / total_batches
 
-    torch.cuda.synchronize()
+    torch.accelerator.synchronize() if ON_TPU else torch.cuda.synchronize()
     eval_time = time.time() - eval_time
 
     # Gather losses across all GPUs
@@ -792,9 +792,14 @@ def main(args):
         update_time = time.time() - update_time
 
         # verbose logging
-        torch.cuda.synchronize()
-        max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
-        torch.cuda.reset_max_memory_allocated()
+        if ON_TPU:
+            torch.accelerator.synchronize()
+            max_memory_GB = torch.accelerator.max_memory_allocated() / 1024**3
+            torch.accelerator.reset_peak_memory_stats()
+        else:
+            torch.cuda.synchronize()
+            max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
+            torch.cuda.reset_max_memory_allocated()
 
         if update_step % 1000 == 0 or update_step < 10:
             print(
