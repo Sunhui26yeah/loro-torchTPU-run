@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-30T17:56:19Z on local: bash bin/pr.sh 1 smoke "original code, unmodified, with smoke caps" trace_local/pr1.md
+sed: trace_local/pr1.md: No such file or directory
+

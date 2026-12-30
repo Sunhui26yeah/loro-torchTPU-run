@@ -1,0 +1,16 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "2ea8b0212ea6a1944cdbcead9f213cae7191a8e8",
+ "branch": "attempt-1",
+ "pr": 14,
+ "start_utc": "2026-12-30T17:56:09Z",
+ "end_utc": "2026-12-30T17:56:19Z",
+ "exit_code": 1,
+ "wall_time_s": 10,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ModuleNotFoundError: No module named 'tensorly'",
+ "fixes_issue": null,
+ "opened_issue": 18
+}
