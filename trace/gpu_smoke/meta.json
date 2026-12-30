@@ -1,0 +1,9 @@
+{
+ "run": "gpu_smoke",
+ "host": "issta-g2 (NVIDIA L4)",
+ "code": "LORO-main @ 4da57b6 (original)",
+ "start_utc": "2026-12-30T17:44:14Z",
+ "end_utc": "2026-12-30T18:12:18Z",
+ "exit_code": 0,
+ "wall_time_s": 1684
+}
