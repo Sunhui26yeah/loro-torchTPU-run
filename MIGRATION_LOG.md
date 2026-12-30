@@ -16,6 +16,7 @@ Both match the target hardware of the task.
 - 2026-12-30: per-device batch 128 x 4 accumulation steps on both machines (global batch 512 kept), after the GPU smoke OOM at batch 256 ([E9] #10).
 - 2026-12-30 18:20Z: smoke criterion S2 threshold corrected from 0.05 to 0.13 nats (two bf16 steps of the logged loss near 10.5) before any TPU result existed; found by a self-test of the comparison script on the GPU smoke log. The full-run criteria C1-C4 are unchanged.
 - 2026-12-30 18:14Z: GPU full run estimated at 6.8 h (> 5 h); both VMs stopped and decision requested by email.
+- 2026-12-30T21:00:48Z: user decision (in the session): option A, run the GPU full run as is (about 6.8 h, about $5.80).
 
 ## Attempts
 
@@ -23,4 +24,6 @@ Both match the target hardware of the task.
 |---|---|---|---|---|---|---|
 
 ## Excluded intervals (training runs, waits) for agent operation time (UTC)
+
+- 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
 

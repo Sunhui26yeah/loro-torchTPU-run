@@ -1928,3 +1928,40 @@ Map: 100%|██████████| 364608/364608 [03:10<00:00, 1910.73 ex
 2026-12-30 18:12:16.401 | INFO     | __main__:main:1016 - Script finished successfully
 Rank 0 finished successfully
 
+##### occurrence at 2026-12-30T21:06:11Z on tpu: cd ~/loro && python probe1.py  (TorchTPU API probe: torch.cuda calls, torch.tpu, gloo, linalg; script vmfiles/probe1.py)
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/home/user/loro/probe1.py:3: FutureWarning: torch.cuda.reset_max_memory_allocated now calls torch.cuda.reset_peak_memory_stats, which resets /all/ peak memory stats.
+  try: r=f(); print(f"OK   {name}: {r}")
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[[ip]:8471]
+torch 2.15.0+cpu has torch.tpu: True
+torch.tpu: ['EagerMode', 'Event', 'LayoutContext', 'Precision', 'Stream', 'TpuLayout', 'TpuVersion', 'allow_excess_precision', 'compiler', 'current_device', 'current_stream', 'default_generators', 'default_stream', 'device', 'device_count', 'device_of', 'distributed', 'eager_mode', 'get_amp_supported_dtype', 'get_device_layout_if_materialized', 'get_device_name', 'get_device_properties', 'get_rng_state', 'initial_seed', 'is_available', 'is_initialized', 'manual_seed', 'manual_seed_all', 'ops', 'optimizers', 'pallas', 'precision', 'profiler', 'set_device', 'set_eager_mode', 'set_rng_state', 'set_stream', 'stream', 'synchronize', 'topology_aware_mesh']
+OK   cuda.is_bf16_supported: False
+FAIL cuda.set_device(0): AttributeError: module 'torch._C' has no attribute '_cuda_setDevice'
+FAIL cuda.current_device: AssertionError: Torch not compiled with CUDA enabled
+OK   cuda.device_count: 0
+FAIL cuda.synchronize: AssertionError: Torch not compiled with CUDA enabled
+OK   cuda.max_memory_allocated: 0
+FAIL cuda.reset_max_memory_allocated: AttributeError: module 'torch._C' has no attribute '_cuda_resetPeakMemoryStats'
+OK   cuda.empty_cache: None
+FAIL tpu.synchronize: RuntimeError: synchronize is internal to TorchTPU and can only be called by the PyTorch framework (torch and torch_tpu). Use torch.accelerator.synchronize instead.
+FAIL tpu.device_count: RuntimeError: device_count is internal to TorchTPU and can only be called by the PyTorch framework (torch and torch_tpu). Use torch.accelerator.device_count instead.
+FAIL tpu.current_device: RuntimeError: current_device is internal to TorchTPU and can only be called by the PyTorch framework (torch and torch_tpu). Use torch.accelerator.current_device_index instead.
+OK   init gloo: None
+FAIL all_gather tpu tensor (gloo): RuntimeError: No backend type associated with device type tpu
+OK   all_gather cpu tensor (gloo): (None, 1.5)
+OK   linalg.qr: [torch.Size([1376, 128]), torch.Size([128, 128])]
+OK   linalg.solve: torch.Size([128, 64])
+OK   svd: [torch.Size([256, 256]), torch.Size([256]), torch.Size([256, 256])]
+OK   xavier_normal_ on tpu bf16: 0.05574886128306389
+OK   float32 matmul precision: medium
+qr recon err 0.024305343627929688
+svd S max abs diff vs cpu 0.04369354248046875
+num_cache_hits=2 {0.6%}
+num_compilations=294
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+

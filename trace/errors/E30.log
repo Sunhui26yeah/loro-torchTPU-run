@@ -1,0 +1,27 @@
+##### occurrence at 2026-12-30T21:06:09Z on tpu: cd ~/loro && python probe2.py / probe3.py  (torch.accelerator APIs; float32 precision vs QR/SVD accuracy)
+/home/user/loro/probe2.py:15: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  print(f"{prec}: qr recon {((Q@R).double().cpu()-Mc).abs().max().item():.2e}  orth {([email](128,device=d)).abs().max().item():.2e}  svd recon {(([email](S)@V.T).double().cpu()-Mc).abs().max().item():.2e}")
+torch.accelerator: ['Any', 'Device', 'Graph', 'cache', 'current_accelerator', 'current_device_idx', 'current_device_index', 'current_stream', 'deprecated', 'device_count', 'device_index', 'empty_cache', 'empty_host_cache', 'get_device_capability', 'get_memory_info', 'graphs', 'is_available', 'max_memory_allocated', 'max_memory_reserved', 'memory', 'memory_allocated', 'memory_reserved', 'memory_stats', 'random', 'reset_accumulated_memory_stats', 'reset_peak_memory_stats', 'set_device_idx', 'set_device_index', 'set_stream', 'synchronize', 'torch']
+OK   accelerator.current_accelerator: tpu
+OK   accelerator.synchronize: None
+OK   accelerator.max_memory_allocated: 9671168
+OK   accelerator.reset_peak_memory_stats: None
+OK   accelerator.memory_allocated: 9670144
+OK   accelerator.empty_cache: None
+medium: qr recon 2.90e-02  orth 3.96e-04  svd recon 5.74e-02
+high: qr recon 1.70e-04  orth 1.23e-05  svd recon 5.19e-02
+highest: qr recon 8.64e-06  orth 5.96e-07  svd recon 5.18e-02
+cpu fp32: qr recon 1.24e-05
+num_cache_hits=19 {46.3%}
+num_compilations=22
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+/home/user/loro/probe3.py:8: UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  print(shape,"tpu recon %.2e cpu recon %.2e | S diff %.2e | U orth %.2e | V orth %.2e"%(rec(U,S,V),rec(Uc,Sc,Vc),(S.cpu()-Sc).abs().max().item(),([email](U.shape[1],device=d)).abs().max().item(),([email](V.shape[1],device=d)).abs().max().item()))
+(256, 256) tpu recon 3.74e-02 cpu recon 6.09e-06 | S diff 1.68e-02 | U orth 1.62e-03 | V orth 6.56e-06
+  tpu S top/bottom [31.73076820373535, 31.153217315673828, 30.636444091796875] [0.3164679706096649, 0.16647683084011078, 0.10862699896097183]  cpu [31.73642349243164, 31.14442253112793, 30.637208938598633] [0.3167310953140259, 0.169564887881279, 0.10739259421825409]
+(1376, 128) tpu recon 5.98e-02 cpu recon 1.47e-05 | S diff 5.07e-02 | U orth 3.24e-03 | V orth 5.13e-06
+  tpu S top/bottom [47.81523132324219, 47.265647888183594, 46.899532318115234] [27.083969116210938, 26.59467887878418, 26.404796600341797]  cpu [47.81097412109375, 47.24427032470703, 46.89707565307617] [27.043550491333008, 26.59263801574707, 26.39211654663086]
+
+
