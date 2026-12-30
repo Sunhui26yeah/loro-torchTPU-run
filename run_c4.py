@@ -31,6 +31,11 @@ from galore_torch import GaLoreAdamW, GaLoreAdamW8bit, GaLoreAdafactor
 
 from loro_torch.loro_optim import LOROAdamW
 
+# TorchTPU: run on the TPU when this torch build has no CUDA and torch_tpu is installed
+import importlib.util
+
+ON_TPU = (not torch.cuda.is_available()) and importlib.util.find_spec("torch_tpu") is not None
+
 transformers.logging.set_verbosity_error()
 
 
@@ -247,10 +252,12 @@ def evaluate_model(
 
     total_loss = total_loss / total_batches
 
-    torch.cuda.synchronize()
+    torch.accelerator.synchronize() if ON_TPU else torch.cuda.synchronize()
     eval_time = time.time() - eval_time
 
     # Gather losses across all GPUs
+    if ON_TPU:  # no torch.distributed backend for TPU tensors: gather a CPU copy with gloo
+        total_loss = total_loss.cpu()
     gathered_losses = [torch.zeros_like(total_loss) for _ in range(world_size)]
     dist.all_gather(gathered_losses, total_loss)
     total_loss = sum([t.item() for t in gathered_losses]) / world_size
@@ -261,6 +268,11 @@ def evaluate_model(
 def main(args):
     Warning(f"\nSave_ckpt = {args.save_ckpt}, Save_dir = {args.save_dir}.\n")
 
+    if ON_TPU:
+        # TorchTPU defaults float32 matmuls to 'medium' (bf16 passes); the GPU run uses
+        # full float32 (PyTorch default 'highest') for LORO's float32 QR / solve / SVD step
+        torch.set_float32_matmul_precision("highest")
+
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     random.seed(args.seed)
@@ -269,17 +281,22 @@ def main(args):
     global_rank = int(os.environ["RANK"])
     local_rank = int(os.environ["LOCAL_RANK"])
     world_size = int(os.environ["WORLD_SIZE"])
-    torch.cuda.set_device(local_rank)
+    if ON_TPU:
+        torch.accelerator.set_device_index(local_rank)
+    else:
+        torch.cuda.set_device(local_rank)
 
     logger.add(sys.stdout, level="DEBUG", colorize=False, backtrace=True, diagnose=True)
     logger.info(
-        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.cuda.current_device()}"
+        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if ON_TPU else torch.cuda.current_device()}"
     )
 
-    dist.init_process_group(backend="nccl", rank=global_rank, world_size=world_size)
+    dist.init_process_group(
+        backend="gloo" if ON_TPU else "nccl", rank=global_rank, world_size=world_size
+    )
 
     logger.info("Process group initialized")
-    device = f"cuda:{local_rank}"
+    device = f"tpu:{local_rank}" if ON_TPU else f"cuda:{local_rank}"
     print(f"Rank {global_rank} using device {device}")
 
     args.num_cuda = torch.cuda.device_count()
@@ -782,9 +799,14 @@ def main(args):
         update_time = time.time() - update_time
 
         # verbose logging
-        torch.cuda.synchronize()
-        max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
-        torch.cuda.reset_max_memory_allocated()
+        if ON_TPU:
+            torch.accelerator.synchronize()
+            max_memory_GB = torch.accelerator.max_memory_allocated() / 1024**3
+            torch.accelerator.reset_peak_memory_stats()
+        else:
+            torch.cuda.synchronize()
+            max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
+            torch.cuda.reset_max_memory_allocated()
 
         if update_step % 1000 == 0 or update_step < 10:
             print(

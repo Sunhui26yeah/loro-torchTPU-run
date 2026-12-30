@@ -116,7 +116,13 @@ def get_loro_update_fn(type):
             S_aug = torch.zeros(2 * r, 2 * r).to(Sigma)
             S_aug[:r, :r] = Rm @ Rn.T
 
-            U_sig, S_sig, V_sig = torch.svd(S_aug - lr * Sigma)
+            if S_aug.device.type == "tpu":
+                # TorchTPU's SVD is far less accurate than float32 LAPACK / cuSOLVER;
+                # this 2r x 2r SVD runs on the CPU and its factors move back
+                U_sig, S_sig, V_sig = torch.svd((S_aug - lr * Sigma).cpu())
+                U_sig, S_sig, V_sig = U_sig.to(S_aug), S_sig.to(S_aug), V_sig.to(S_aug)
+            else:
+                U_sig, S_sig, V_sig = torch.svd(S_aug - lr * Sigma)
             del Sigma, S_aug
             S_sig_sqrt = S_sig.pow(0.5).diag()[:, :r]
             M_new = torch.cat([U, Q2], dim=1) @ U_sig @ S_sig_sqrt
