@@ -25,7 +25,7 @@ This run supports the headline claim directly. It is the LLaMA-60M column of Tab
 
 It is the only pretraining size likely to finish within about 4 hours. The 130M run takes about 4x as long, and Table 2 puts the 350M and 1B runs at 44 h and 254 h on an A100.
 
-The model is small (43M parameters), so it fits on the 16 GB v5e chip at the original per-device batch of 256.
+The model is small (43M parameters), so it fits on the 16 GB v5e chip, at a per-device batch of 128 with 4 accumulation steps (global batch 512 unchanged; see below).
 
 The fine-tuning experiment (Table 6) is secondary to the claim, which is about pretraining, and the repository has no script for it.
 
@@ -49,7 +49,7 @@ torchrun --standalone --nproc_per_node 1 run_c4.py \
 | Model | LLaMA-60M (`configs/llama_60m.json`: d = 512, d_ff = 1376, 8 layers, 8 heads, vocab 32000) |
 | Low-rank scope, rank | all attention and MLP linears, r = 128 (attn and mlp) |
 | dtype | bfloat16 (whole model, `model.to(bfloat16)`) |
-| Batch | 256 per device x 2 accumulation steps = 512 sequences of 256 tokens |
+| Batch | global 512 sequences of 256 tokens. The script has 256 per device x 2 accumulation steps; **run with 128 per device x 4 accumulation steps on both machines** (see below) |
 | Steps | 10,000 update steps |
 | Optimizer | LOROAdamW (exact LORO step every 500 steps, approximate steps otherwise), lr 0.01, wd 0, lr scaler r/d (`-1`) |
 | Schedule | `cosine_restart`: 1000 warmup steps, restart every 500 steps with a 5-step warmup, min ratio 0.1, `lr_adjust_steps` -1000 |
@@ -60,6 +60,18 @@ torchrun --standalone --nproc_per_node 1 run_c4.py \
 | Data loader | 8 workers (default) |
 
 The reported metric is validation perplexity, `exp(eval loss)`. The script logs eval loss in `eval_stats_*.csv` and the training loss of every update step in `train_stats_*.csv`.
+
+### Per-device batch: 128 x 4 accumulation steps instead of 256 x 2 (decision recorded here)
+
+The first GPU smoke run ran out of memory with the original per-device batch of 256 on the 22 GB L4 ([E9] #10). The batch had been sized for a 40 GB A100 (Appendix A.1, Table 7).
+
+As the task prescribes, the **global batch of 512 is kept** through gradient accumulation: `--batch_size 128` on the command line, so that `run_c4.py` derives 4 accumulation steps from `--total_batch_size 512`.
+
+The TPU (16 GB) uses the same per-device batch. Both machines then read the same 512 documents in every update step, because the data loader's batch size decides which documents fall into each step.
+
+One side effect is shared by both runs: the evaluation also uses batches of 128 (`evaluate_model(..., args.batch_size)`).
+
+All other arguments are unchanged.
 
 ### Dataset: a local subset of C4 (decision recorded here)
 
@@ -80,7 +92,7 @@ The data is shuffled with seed 42 by the original code, as before.
 
 ## Smoke caps
 
-Both the GPU smoke run and the TPU smoke attempts use the full command plus:
+Both the GPU smoke run and the TPU smoke attempts use the full command (with `--batch_size 128`) plus:
 
 ```
 --num_training_steps 520 --eval_every 500
