@@ -1,0 +1,57 @@
+=== 2026-12-30T17:30:50Z [gpu] $ hostname; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; df -h / | tail -1; nproc; free -g | head -2; python3 --version; ls ~; du -sh ~/.cache/huggingface 2>/dev/null; which uv; ls ~/.local/bin 2>/dev/null
+issta-g2
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+/dev/root       146G   88G   58G  61% /
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          30           0           0          30
+Python 3.10.12
+biglittledecoder
+bitfit
+cola
+ddpo
+flora
+gpu_setup.sh
+gpu_setup2.sh
+gralora
+req_common.txt
+runs
+sparseadapter
+venv_cola
+wandb_history.py
+3.5G	/home/huisun/.cache/huggingface
+env
+env.fish
+uv
+uvx
+=== exit=0 end=2026-12-30T17:30:51Z
+=== 2026-12-30T17:30:51Z [tpu] $ hostname; df -h / | tail -1; nproc; free -g | head -2; python3 --version; ls ~; du -sh ~/.cache/huggingface 2>/dev/null; which python3.11 python3.12 uv; ls ~/.local/bin 2>/dev/null; ls /dev/vfio /dev/accel* 2>/dev/null
+t1v-n-5a2514ba-w-0
+/dev/root        97G   54G   44G  56% /
+24
+               total        used        free      shared  buff/cache   available
+Mem:              47           1          44           0           1          45
+Python 3.10.12
+biglittledecoder
+bitfit
+cola
+ddpo
+flora
+gralora
+probe1.py
+req_common.txt
+runs
+snap
+sparseadapter
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+3.5G	/home/huisun/.cache/huggingface
+/usr/bin/python3.11
+/usr/bin/python3.12
+/dev/vfio:
+0
+devices
+vfio
+=== exit=2 end=2026-12-30T17:30:52Z

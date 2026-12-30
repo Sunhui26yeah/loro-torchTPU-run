@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-30T17:31:40Z on local: bin/r.sh gpu "cd ~/loro && nohup bash data.sh > data.log 2>&1 & cd ~/loro && nohup bash gpu_setup.sh > setup.log 2>&1 & echo started"; bin/r.sh tpu "...tpu_setup.sh..."
+bin/r.sh gpu 'cd ~/loro && nohup bash data.sh > data.log 2>&1 & ... nohup bash gpu_setup.sh > setup.log 2>&1 & echo started' : no output and no exit after 120 s; moved to background, stopped at 2026-12-30T17:35:01Z; the TPU launch queued after it never ran
+
