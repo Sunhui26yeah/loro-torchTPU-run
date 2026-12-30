@@ -128,7 +128,7 @@ The full migration is consistent when C1-C4 all pass, together with A.1 (exit 0 
 | Id | Metric (smoke run, 520 steps) | Threshold |
 |---|---|---|
 | S1 | Run completes (exit 0, final eval written); all logged losses finite | must hold |
-| S2 | Training loss at update step 1 | absolute difference <= 0.05 nats (both start near ln 32000 = 10.37; only the initial factors differ) |
+| S2 | Training loss at update step 1 | absolute difference <= 0.13 nats (both start near ln 32000 = 10.37; only the initial factors differ). The loss is logged in bf16: between 8 and 16 one bf16 step is 0.0625 nats, so the threshold is two bf16 steps. It was 0.05 nats, which one rounding step would fail; it was corrected on 2026-12-30 before any TPU result existed (attempts 0 and 1 stopped before training) |
 | S3 | Mean training loss over update steps 401-520 (includes the exact step at 500) | absolute difference <= 0.10 nats |
 | S4 | Validation perplexity at step 500 and at the final evaluation | relative difference <= 10% |
 

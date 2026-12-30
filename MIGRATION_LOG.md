@@ -13,6 +13,10 @@ Both match the target hardware of the task.
 
 - 2026-12-30: training data is a local 16-shard subset of C4 `en` train plus the full validation split, identical on both machines; the code is unchanged (see SELECTION.md, "Dataset"). Reason: the original `load_dataset(..., streaming=False)` needs the whole 327 GB (compressed) split, which does not fit on either VM.
 
+- 2026-12-30: per-device batch 128 x 4 accumulation steps on both machines (global batch 512 kept), after the GPU smoke OOM at batch 256 ([E9] #10).
+- 2026-12-30 18:20Z: smoke criterion S2 threshold corrected from 0.05 to 0.13 nats (two bf16 steps of the logged loss near 10.5) before any TPU result existed; found by a self-test of the comparison script on the GPU smoke log. The full-run criteria C1-C4 are unchanged.
+- 2026-12-30 18:14Z: GPU full run estimated at 6.8 h (> 5 h); both VMs stopped and decision requested by email.
+
 ## Attempts
 
 | Attempt | Type | Commit | PR | Issue | Outcome | Wall time (s) |
