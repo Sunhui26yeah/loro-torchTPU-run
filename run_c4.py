@@ -268,6 +268,11 @@ def evaluate_model(
 def main(args):
     Warning(f"\nSave_ckpt = {args.save_ckpt}, Save_dir = {args.save_dir}.\n")
 
+    if ON_TPU:
+        # TorchTPU defaults float32 matmuls to 'medium' (bf16 passes); the GPU run uses
+        # full float32 (PyTorch default 'highest') for LORO's float32 QR / solve / SVD step
+        torch.set_float32_matmul_precision("highest")
+
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     random.seed(args.seed)
