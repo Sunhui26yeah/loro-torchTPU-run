@@ -284,7 +284,9 @@ def main(args):
         f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if ON_TPU else torch.cuda.current_device()}"
     )
 
-    dist.init_process_group(backend="nccl", rank=global_rank, world_size=world_size)
+    dist.init_process_group(
+        backend="gloo" if ON_TPU else "nccl", rank=global_rank, world_size=world_size
+    )
 
     logger.info("Process group initialized")
     device = f"tpu:{local_rank}" if ON_TPU else f"cuda:{local_rank}"
