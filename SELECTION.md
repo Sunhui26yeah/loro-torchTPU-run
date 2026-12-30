@@ -133,3 +133,16 @@ The full migration is consistent when C1-C4 all pass, together with A.1 (exit 0 
 | S4 | Validation perplexity at step 500 and at the final evaluation | relative difference <= 10% |
 
 The smoke thresholds are about 3x looser than C1/C3, because after 520 steps the model is still early in training, where small differences in the initial factors have a larger effect.
+
+## Amendment 2 (2026-12-30T23:37:35Z, user decision, before any TPU final result)
+
+Reason: the GPU full reference run of the original code (try 1, started 2026-12-30T21:03Z) diverged at update steps 926-945 (training loss 4.3 -> 11.6, then about 7; eval loss 6.79 / 6.89 / 7.07 at steps 1000 / 2000 / 3000; issue #47). Criteria C1-C3 compare against that run. Decision: rerun the GPU reference; if it also fails, compare the TPU result with the paper.
+
+- **R2:** the GPU full reference is rerun with the identical original command (`trace/gpu_full`). Try 1 is kept as `trace/gpu_full_try1`.
+- **R2 fails** if any training loss is non-finite, or if its eval loss at any eval step from 2000 onward is higher than its own eval loss at step 1000 (a healthy run decreases; try 1 fails this test).
+- **If R2 does not fail:** C1-C4 as written above, against R2.
+- **If R2 fails (fallback):**
+  - **C1':** TPU final validation PPL within 3% of the paper's Table 1 value for LORO LLaMA-60M, 33.96 (i.e. 32.94 <= PPL <= 34.98).
+  - **C3':** mean TPU training loss over update steps 826-925 within 0.03 nats of GPU try 1 over the same steps (the last 100 steps before its divergence).
+  - **C4:** unchanged (all TPU losses finite).
+  - C2 is dropped (no GPU eval exists before the divergence).

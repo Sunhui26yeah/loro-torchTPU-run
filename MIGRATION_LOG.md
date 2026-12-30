@@ -19,6 +19,8 @@ Both match the target hardware of the task.
 - 2026-12-30T21:00:48Z: user decision (in the session): option A, run the GPU full run as is (about 6.8 h, about $5.80).
 - 2026-12-30T21:40Z: attempt 3 completed but failed the smoke check (S3, S4) because of a loss spike in the GPU smoke reference at steps 325-339; evidence and options emailed (#42).
 - 2026-12-30T22:03:55Z: user decision (in the session): option 1, attempt 3 counts as passing the smoke stage; launch the TPU full run. Smoke and full criteria in SELECTION.md are unchanged.
+- 2026-12-30T23:15Z: the GPU full reference run (original code) diverged at update steps 926-945 (#47); TPU attempt 4 healthy; options emailed.
+- 2026-12-30T23:37:35Z: user decision (in the session): "Rerun the GPU reference and try to find why. If still fail, compare tpu result with paper." The diverged run (try 1) is stopped and kept as `trace/gpu_full_try1`; the GPU full reference is rerun with the identical command; short diagnostic GPU runs may follow; the fallback criteria are written in SELECTION.md ("Amendment 2"). Recorded before any TPU final result exists (attempt 4 was at about update step 2000).
 
 ## Attempts
 
@@ -27,6 +29,7 @@ Both match the target hardware of the task.
 
 ## Excluded intervals (training runs, waits) for agent operation time (UTC)
 
+- 2026-12-30T23:16:28Z - 2026-12-30T23:37:35Z: wait for the user's decision on the GPU divergence
 - 2026-12-30T21:40:21Z - 2026-12-30T22:03:55Z: wait for the user's decision on the smoke check
 - 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
 
