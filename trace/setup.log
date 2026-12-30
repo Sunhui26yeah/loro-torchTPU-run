@@ -1,3 +1,715 @@
+# trace/setup.log: setup steps on both VMs (UTC). Scripts are shown first, then their complete output.
+
+===== 2026-12-30T17:31:34Z - 2026-12-30T17:35:30Z [gpu] $ bash ~/loro/data.sh  (download C4 subset: 16 train + 8 validation shards)
+--- script ---
+# data.sh: build the local C4 subset at ~/loro/c4local/allenai/c4 (same on both VMs)
+set -x
+D=~/loro/c4local/allenai/c4; mkdir -p $D/en; cp ~/loro/c4_README.md $D/README.md
+REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2
+F=""; for i in $(seq 0 15); do F="$F c4-train.$(printf %05d $i)-of-01024.json.gz"; done
+for i in $(seq 0 7); do F="$F c4-validation.$(printf %05d $i)-of-00008.json.gz"; done
+for f in $F; do echo $f; done | xargs -P 8 -I{} sh -c "[ -s $D/en/{} ] || curl -sSfL --retry 5 -o $D/en/{} https://huggingface.co/datasets/allenai/c4/resolve/$REV/en/{} || echo DLFAIL {}"
+ls -l $D/en | wc -l; du -sh $D; for f in $D/en/*.gz; do gzip -t $f || echo BADGZ $f; done; echo DATA_DONE
+--- output ---
++ D=/home/user/loro/c4local/allenai/c4
++ mkdir -p /home/user/loro/c4local/allenai/c4/en
++ cp /home/user/loro/c4_README.md /home/user/loro/c4local/allenai/c4/README.md
++ REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2
++ F=
+++ seq 0 15
++ for i in $(seq 0 15)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 8
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 9
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 10
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 11
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 12
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 13
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 14
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 15
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz'
+++ seq 0 7
++ for i in $(seq 0 7)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz c4-validation.00007-of-00008.json.gz'
++ for f in $F
++ echo c4-train.00000-of-01024.json.gz
++ for f in $F
++ echo c4-train.00001-of-01024.json.gz
++ for f in $F
++ echo c4-train.00002-of-01024.json.gz
++ for f in $F
++ echo c4-train.00003-of-01024.json.gz
++ for f in $F
++ echo c4-train.00004-of-01024.json.gz
++ for f in $F
++ echo c4-train.00005-of-01024.json.gz
++ for f in $F
++ echo c4-train.00006-of-01024.json.gz
++ for f in $F
++ echo c4-train.00007-of-01024.json.gz
++ for f in $F
++ echo c4-train.00008-of-01024.json.gz
++ for f in $F
++ echo c4-train.00009-of-01024.json.gz
++ for f in $F
++ echo c4-train.00010-of-01024.json.gz
++ for f in $F
++ echo c4-train.00011-of-01024.json.gz
++ for f in $F
++ echo c4-train.00012-of-01024.json.gz
++ for f in $F
++ echo c4-train.00013-of-01024.json.gz
++ for f in $F
++ echo c4-train.00014-of-01024.json.gz
++ for f in $F
++ echo c4-train.00015-of-01024.json.gz
++ for f in $F
++ echo c4-validation.00000-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00001-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00002-of-00008.json.gz
++ for f in $F
++ xargs -P 8 '-I{}' sh -c '[ -s /home/user/loro/c4local/allenai/c4/en/{} ] || curl -sSfL --retry 5 -o /home/user/loro/c4local/allenai/c4/en/{} https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/{} || echo DLFAIL {}'
++ echo c4-validation.00003-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00004-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00005-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00006-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00007-of-00008.json.gz
++ ls -l /home/user/loro/c4local/allenai/c4/en
++ wc -l
+25
++ du -sh /home/user/loro/c4local/allenai/c4
+5.1G	/home/user/loro/c4local/allenai/c4
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00000-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00001-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00002-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00003-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00004-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00005-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00006-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00007-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00008-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00009-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00010-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00011-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00012-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00013-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00014-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-train.00015-of-01024.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00000-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00001-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00002-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00003-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00004-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00005-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00006-of-00008.json.gz
++ for f in $D/en/*.gz
++ gzip -t /home/user/loro/c4local/allenai/c4/en/c4-validation.00007-of-00008.json.gz
++ echo DATA_DONE
+DATA_DONE
+===== result: exit 0 (DATA_DONE)
+
+===== 2026-12-30T17:31:34Z - 2026-12-30T17:37:30Z [gpu] $ bash ~/loro/gpu_setup.sh  (original environment: uv venv --python 3.8; pip install -r requirements.txt; pip install -e .)
+--- script ---
+# gpu_setup.sh: original environment (requirements.txt, Python 3.8 as in the README) for the ORIGINAL code
+set -x
+mkdir -p ~/loro && cd ~/loro
+[ -d LORO-main ] || git clone -q https://github.com/mzf666/LORO-main.git LORO-main
+cd LORO-main && git checkout -q 4da57b6a58217906f1750f0c8e5e892df66e260d && git rev-parse HEAD && cd ..
+~/.local/bin/uv venv --python 3.8 --seed venv || { echo SETUP_FAILED; exit 1; }
+. venv/bin/activate; python --version
+pip install -q -r LORO-main/requirements.txt || { echo SETUP_FAILED; exit 1; }
+pip install -q -e LORO-main || { echo SETUP_FAILED; exit 1; }
+python -c "import torch,transformers,datasets,bitsandbytes; print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.is_bf16_supported(),transformers.__version__,datasets.__version__)" || { echo SETUP_FAILED; exit 1; }
+ln -sfn ~/loro/c4local/allenai ~/loro/LORO-main/allenai
+pip freeze > ~/loro/pip_freeze.txt; echo SETUP_OK
+--- output ---
++ mkdir -p /home/user/loro
++ cd /home/user/loro
++ '[' -d LORO-main ']'
++ git clone -q https://github.com/mzf666/LORO-main.git LORO-main
++ cd LORO-main
++ git checkout -q 4da57b6a58217906f1750f0c8e5e892df66e260d
++ git rev-parse HEAD
+4da57b6a58217906f1750f0c8e5e892df66e260d
++ cd ..
++ /home/user/.local/bin/uv venv --python 3.8 --seed venv
+Using CPython 3.8.20
+Creating virtual environment with seed packages at: venv
+ + pip==25.0.1
+ + setuptools==75.3.4
+ + wheel==0.45.1
+Activate with: source venv/bin/activate
++ . venv/bin/activate
+++ '[' -n x ']'
+++ '[' venv/bin/activate = gpu_setup.sh ']'
+++ '[' false = true ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/loro/venv
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV
+++ '[' false = true ']'
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ PATH=/home/user/loro/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ export PATH
+++ '[' x '!=' x ']'
++++ basename /home/user/loro/venv
+++ VIRTUAL_ENV_PROMPT=venv
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
++ python --version
+Python 3.8.20
++ pip install -q -r LORO-main/requirements.txt
++ pip install -q -e LORO-main
+  DEPRECATION: Legacy editable install of loro-torch==1.0 from file:///home/user/loro/LORO-main (setup.py develop) is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
++ python -c 'import torch,transformers,datasets,bitsandbytes; print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.is_bf16_supported(),transformers.__version__,datasets.__version__)'
+2.0.0+cu117 11.7 True NVIDIA L4 True 4.31.0 2.20.0
++ ln -sfn /home/user/loro/c4local/allenai /home/user/loro/LORO-main/allenai
++ pip freeze
++ echo SETUP_OK
+SETUP_OK
+===== result: exit 0 (SETUP_OK)
+
+===== 2026-12-30T17:34:19Z - 2026-12-30T17:38:00Z [tpu] $ bash ~/loro/tpu_setup.sh  (python3.11 venv; torch_tpu==0.3.0 torch==2.15.0; original requirements where compatible)
+--- script ---
+# tpu_setup.sh: fresh venv with torch_tpu 0.3.0 + the original requirements where compatible
+set -x
+mkdir -p ~/loro && cd ~/loro
+rm -rf venv repo; python3.11 -m venv venv && . venv/bin/activate || { echo SETUP_FAILED; exit 1; }
+git clone -q https://github.com/Sunhui26yeah/loro-torchTPU-run.git repo && cd repo && git rev-parse HEAD
+pip install -q -U pip setuptools wheel || { echo SETUP_FAILED; exit 1; }
+pip install -q torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu || { echo SETUP_FAILED; exit 1; }
+pip install -q transformers==4.31.0 tokenizers==0.13.3 datasets==2.20.0 huggingface_hub==0.28.0 "numpy>=2,<2.4" pandas bitsandbytes==0.43.1 loguru==0.7.2 tqdm sentencepiece protobuf || { echo SETUP_FAILED; exit 1; }
+pip install -q --no-deps -e . || { echo SETUP_FAILED; exit 1; }
+ln -sfn ~/loro/c4local/allenai ~/loro/repo/allenai; echo allenai >> .git/info/exclude
+python -c "import torch,torch_tpu,transformers,datasets,pandas; print(torch.__version__,transformers.__version__,datasets.__version__,pandas.__version__); x=torch.ones(3,device='tpu'); print((x+1).cpu())" || { echo SETUP_FAILED; exit 1; }
+pip freeze > ~/loro/pip_freeze.txt; echo SETUP_OK
+--- output ---
++ mkdir -p /home/user/loro
++ cd /home/user/loro
++ rm -rf venv repo
++ python3.11 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/loro/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/loro/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ git clone -q https://github.com/Sunhui26yeah/loro-torchTPU-run.git repo
++ cd repo
++ git rev-parse HEAD
+19215ffe59c83dd369921c144a3b77c09f6a7df8
++ pip install -q -U pip setuptools wheel
++ pip install -q torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ pip install -q transformers==4.31.0 tokenizers==0.13.3 datasets==2.20.0 huggingface_hub==0.28.0 'numpy>=2,<2.4' pandas bitsandbytes==0.43.1 loguru==0.7.2 tqdm sentencepiece protobuf
++ pip install -q --no-deps -e .
+  /tmp/pip-build-env-d7el_31w/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
++ ln -sfn /home/user/loro/c4local/allenai /home/user/loro/repo/allenai
++ echo allenai
++ python -c 'import torch,torch_tpu,transformers,datasets,pandas; print(torch.__version__,transformers.__version__,datasets.__version__,pandas.__version__); x=torch.ones(3,device='\''tpu'\''); print((x+1).cpu())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798652170.582444    3024 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/loro/venv/lib/python3.11/site-packages/libtpu/libtpu.so
+I0000 00:00:1798652171.882901    3024 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798652171.884338    3024 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+I0000 00:00:1798652172.639490    3024 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[[ip]:8471]
+I0000 00:00:1798652173.037450    3024 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798652173.049821    3192 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798652173.049840    3192 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798652174.292766    3024 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798652174.292791    3024 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+2.15.0+cpu 4.31.0 2.20.0 3.1.2
+tensor([2., 2., 2.])
++ pip freeze
++ echo SETUP_OK
+SETUP_OK
+===== result: exit 0 (SETUP_OK)
+
+===== 2026-12-30T17:34:19Z - 2026-12-30T17:46:00Z [tpu] $ bash ~/loro/data.sh  (FAILED: attempt 0, issue #9, error E5)
+--- script ---
+# data.sh: build the local C4 subset at ~/loro/c4local/allenai/c4 (same on both VMs)
+set -x
+D=~/loro/c4local/allenai/c4; mkdir -p $D/en; cp ~/loro/c4_README.md $D/README.md
+REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2
+F=""; for i in $(seq 0 15); do F="$F c4-train.$(printf %05d $i)-of-01024.json.gz"; done
+for i in $(seq 0 7); do F="$F c4-validation.$(printf %05d $i)-of-00008.json.gz"; done
+for f in $F; do echo $f; done | xargs -P 8 -I{} sh -c "[ -s $D/en/{} ] || curl -sSfL --retry 5 -o $D/en/{} https://huggingface.co/datasets/allenai/c4/resolve/$REV/en/{} || echo DLFAIL {}"
+ls -l $D/en | wc -l; du -sh $D; for f in $D/en/*.gz; do gzip -t $f || echo BADGZ $f; done; echo DATA_DONE
+--- output ---
++ D=/home/user/loro/c4local/allenai/c4
++ mkdir -p /home/user/loro/c4local/allenai/c4/en
++ cp /home/user/loro/c4_README.md /home/user/loro/c4local/allenai/c4/README.md
++ REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2
++ F=
+++ seq 0 15
++ for i in $(seq 0 15)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 8
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 9
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 10
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 11
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 12
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 13
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 14
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 15
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz'
+++ seq 0 7
++ for i in $(seq 0 7)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz c4-validation.00007-of-00008.json.gz'
++ for f in $F
++ echo c4-train.00000-of-01024.json.gz
++ for f in $F
++ echo c4-train.00001-of-01024.json.gz
++ for f in $F
++ echo c4-train.00002-of-01024.json.gz
++ for f in $F
++ echo c4-train.00003-of-01024.json.gz
++ for f in $F
++ echo c4-train.00004-of-01024.json.gz
++ for f in $F
++ echo c4-train.00005-of-01024.json.gz
++ for f in $F
++ echo c4-train.00006-of-01024.json.gz
++ for f in $F
++ echo c4-train.00007-of-01024.json.gz
++ for f in $F
++ echo c4-train.00008-of-01024.json.gz
++ for f in $F
++ echo c4-train.00009-of-01024.json.gz
++ for f in $F
++ echo c4-train.00010-of-01024.json.gz
++ for f in $F
++ echo c4-train.00011-of-01024.json.gz
++ for f in $F
++ echo c4-train.00012-of-01024.json.gz
++ for f in $F
++ echo c4-train.00013-of-01024.json.gz
++ for f in $F
++ echo c4-train.00014-of-01024.json.gz
++ for f in $F
++ echo c4-train.00015-of-01024.json.gz
++ for f in $F
++ echo c4-validation.00000-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00001-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00002-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00003-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00004-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00005-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00006-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00007-of-00008.json.gz
++ xargs -P 8 '-I{}' sh -c '[ -s /home/user/loro/c4local/allenai/c4/en/{} ] || curl -sSfL --retry 5 -o /home/user/loro/c4local/allenai/c4/en/{} https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/{} || echo DLFAIL {}'
+curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
+DLFAIL c4-train.00015-of-01024.json.gz
+curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
+DLFAIL c4-train.00012-of-01024.json.gz
+curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
+DLFAIL c4-train.00013-of-01024.json.gz
+curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
+DLFAIL c4-train.00006-of-01024.json.gz
+===== result: FAILED: 3 shards truncated by curl (92); the stalled run was stopped
+
+===== 2026-12-30T17:46:30Z - 2026-12-30T17:53:58Z [tpu] $ bash ~/loro/data_fix.sh  (fix of attempt 0: resume incomplete files over HTTP/1.1, check size and gzip -t)
+--- script ---
+# data_fix.sh: complete the local C4 subset: resume every file whose size differs from the Hub's, over HTTP/1.1; verify with gzip -t
+set -x
+D=~/loro/c4local/allenai/c4/en; REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2; B=https://huggingface.co/datasets/allenai/c4/resolve/$REV/en
+F=""; for i in $(seq 0 15); do F="$F c4-train.$(printf %05d $i)-of-01024.json.gz"; done; for i in $(seq 0 7); do F="$F c4-validation.$(printf %05d $i)-of-00008.json.gz"; done
+fix() { f=$1; want=$(curl -sIL --http1.1 $B/$f | grep -i '^content-length' | tail -1 | tr -dc 0-9); have=$(stat -c %s $D/$f 2>/dev/null || echo 0)
+  for t in 1 2 3 4 5; do [ "$have" = "$want" ] && break; curl -sSfL --http1.1 -C - -o $D/$f $B/$f; have=$(stat -c %s $D/$f); done
+  [ "$have" = "$want" ] && gzip -t $D/$f && echo "OK $f $have" || echo "FIXFAIL $f have=$have want=$want"; }
+export -f fix; export D B
+for f in $F; do echo $f; done | xargs -P 4 -I{} bash -c 'fix {}'
+echo FIX_DONE
+--- output ---
++ D=/home/user/loro/c4local/allenai/c4/en
++ REV=1588ec454efa1a09f29cd18ddd04fe05fc8653a2
++ B=https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en
++ F=
+++ seq 0 15
++ for i in $(seq 0 15)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 8
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 9
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 10
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 11
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 12
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 13
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 14
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz'
++ for i in $(seq 0 15)
+++ printf %05d 15
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz'
+++ seq 0 7
++ for i in $(seq 0 7)
+++ printf %05d 0
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 1
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 2
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 3
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 4
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 5
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 6
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz'
++ for i in $(seq 0 7)
+++ printf %05d 7
++ F=' c4-train.00000-of-01024.json.gz c4-train.00001-of-01024.json.gz c4-train.00002-of-01024.json.gz c4-train.00003-of-01024.json.gz c4-train.00004-of-01024.json.gz c4-train.00005-of-01024.json.gz c4-train.00006-of-01024.json.gz c4-train.00007-of-01024.json.gz c4-train.00008-of-01024.json.gz c4-train.00009-of-01024.json.gz c4-train.00010-of-01024.json.gz c4-train.00011-of-01024.json.gz c4-train.00012-of-01024.json.gz c4-train.00013-of-01024.json.gz c4-train.00014-of-01024.json.gz c4-train.00015-of-01024.json.gz c4-validation.00000-of-00008.json.gz c4-validation.00001-of-00008.json.gz c4-validation.00002-of-00008.json.gz c4-validation.00003-of-00008.json.gz c4-validation.00004-of-00008.json.gz c4-validation.00005-of-00008.json.gz c4-validation.00006-of-00008.json.gz c4-validation.00007-of-00008.json.gz'
++ export -f fix
++ export D B
++ for f in $F
++ echo c4-train.00000-of-01024.json.gz
++ for f in $F
++ echo c4-train.00001-of-01024.json.gz
++ for f in $F
++ echo c4-train.00002-of-01024.json.gz
++ for f in $F
++ echo c4-train.00003-of-01024.json.gz
++ for f in $F
++ echo c4-train.00004-of-01024.json.gz
++ for f in $F
++ echo c4-train.00005-of-01024.json.gz
++ for f in $F
++ echo c4-train.00006-of-01024.json.gz
++ for f in $F
++ echo c4-train.00007-of-01024.json.gz
++ for f in $F
++ echo c4-train.00008-of-01024.json.gz
++ for f in $F
++ echo c4-train.00009-of-01024.json.gz
++ for f in $F
++ echo c4-train.00010-of-01024.json.gz
++ for f in $F
++ echo c4-train.00011-of-01024.json.gz
++ for f in $F
++ echo c4-train.00012-of-01024.json.gz
++ for f in $F
++ echo c4-train.00013-of-01024.json.gz
++ for f in $F
++ echo c4-train.00014-of-01024.json.gz
++ for f in $F
++ echo c4-train.00015-of-01024.json.gz
++ for f in $F
++ echo c4-validation.00000-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00001-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00002-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00003-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00004-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00005-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00006-of-00008.json.gz
++ for f in $F
++ echo c4-validation.00007-of-00008.json.gz
++ xargs -P 4 '-I{}' bash -c 'fix {}'
+OK c4-train.00000-of-01024.json.gz 319308785
+OK c4-train.00001-of-01024.json.gz 318039285
+OK c4-train.00003-of-01024.json.gz 318564193
+OK c4-train.00002-of-01024.json.gz 319748667
+OK c4-train.00005-of-01024.json.gz 318003681
+OK c4-train.00004-of-01024.json.gz 318579884
+OK c4-train.00007-of-01024.json.gz 318417273
+OK c4-train.00008-of-01024.json.gz 318131845
+OK c4-train.00009-of-01024.json.gz 318185592
+OK c4-train.00010-of-01024.json.gz 319045292
+OK c4-train.00011-of-01024.json.gz 319686980
+OK c4-train.00014-of-01024.json.gz 319693210
+OK c4-train.00006-of-01024.json.gz 318495137
+OK c4-validation.00000-of-00008.json.gz 40471190
+OK c4-validation.00001-of-00008.json.gz 40675053
+OK c4-validation.00002-of-00008.json.gz 41175078
+OK c4-validation.00003-of-00008.json.gz 40728516
+OK c4-validation.00004-of-00008.json.gz 40920200
+OK c4-validation.00005-of-00008.json.gz 40921460
+OK c4-validation.00006-of-00008.json.gz 40549809
+OK c4-validation.00007-of-00008.json.gz 40446172
+OK c4-train.00012-of-01024.json.gz 320119088
+curl: (56) OpenSSL SSL_read: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+OK c4-train.00013-of-01024.json.gz 319474856
+curl: (22) The requested URL returned error: 502
+OK c4-train.00015-of-01024.json.gz 318427305
++ echo FIX_DONE
+FIX_DONE
+===== result: exit 0 (FIX_DONE, 24 x OK; transient E11, E12 retried)
+
+===== 2026-12-30T17:54:30Z - 2026-12-30T17:54:40Z [tpu+gpu] $ cd ~/loro/c4local/allenai/c4 && md5sum README.md en/*.gz  (both VMs; identical)
+33fb0edeae4e4ec4627f730a3f6edea7  README.md
+4a865f0d712628433e5a0ac57836b964  en/c4-train.00000-of-01024.json.gz
+94ae3f797f5c1c33b6c296a4f87b41ce  en/c4-train.00001-of-01024.json.gz
+dff339d7ef53ccf85db69ef953acd010  en/c4-train.00002-of-01024.json.gz
+dac52a712bddb50e4b1176052cafc61d  en/c4-train.00003-of-01024.json.gz
+8f88316e68aec8584559fb75e7cd8066  en/c4-train.00004-of-01024.json.gz
+82971e2ffda0eda5e95bc83e375413d5  en/c4-train.00005-of-01024.json.gz
+7df1cd7d264729c13943d99885af2f67  en/c4-train.00006-of-01024.json.gz
+1355ce06a4e588d509acc820b0539ec0  en/c4-train.00007-of-01024.json.gz
+80686eced8da5d9f282c7644d639d8cf  en/c4-train.00008-of-01024.json.gz
+4243d9b8edfc6db0edb3cb7e0d3aaff2  en/c4-train.00009-of-01024.json.gz
+541d29f542ad5e3365951a6df7264c08  en/c4-train.00010-of-01024.json.gz
+6f0aae23193a62703a0530ad712cacc7  en/c4-train.00011-of-01024.json.gz
+557e9c7b6c84271352d029cc06701dfe  en/c4-train.00012-of-01024.json.gz
+8e5759f3ecb1be9147297b7147714d26  en/c4-train.00013-of-01024.json.gz
+603d76f6ba0ff6fd44ba60aabb814d8e  en/c4-train.00014-of-01024.json.gz
+12beb262a178c4bca521b581368b2c1e  en/c4-train.00015-of-01024.json.gz
+50693face69d5fee9f95513e57384485  en/c4-validation.00000-of-00008.json.gz
+3bf22186ce2696aef65298316fa3c1ef  en/c4-validation.00001-of-00008.json.gz
+c829d88eb59e1150f71ca8df4bec7dae  en/c4-validation.00002-of-00008.json.gz
+29fb0c166ade7a5f5d173aa90b5b01a2  en/c4-validation.00003-of-00008.json.gz
+4349fd7f83eeb1e9f6097ccdf61d62b2  en/c4-validation.00004-of-00008.json.gz
+006b44acc0431d81856c8decf5ac8e58  en/c4-validation.00005-of-00008.json.gz
+fcb43a3b37b372d5fd0dce27655c1d30  en/c4-validation.00006-of-00008.json.gz
+a1a39f3b26963135a0ca1d0fc7b96e9f  en/c4-validation.00007-of-00008.json.gz
+[exit=0]
+===== result: identical on both VMs
+
+# Earlier inspection commands (logged by r.sh)
 === 2026-12-30T17:30:50Z [gpu] $ hostname; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; df -h / | tail -1; nproc; free -g | head -2; python3 --version; ls ~; du -sh ~/.cache/huggingface 2>/dev/null; which uv; ls ~/.local/bin 2>/dev/null
 issta-g2
 name, memory.total [MiB], driver_version
@@ -20,7 +732,7 @@ runs
 sparseadapter
 venv_cola
 wandb_history.py
-3.5G	/home/huisun/.cache/huggingface
+3.5G	/home/user/.cache/huggingface
 env
 env.fish
 uv
@@ -47,7 +759,7 @@ sparseadapter
 tpu_setup.sh
 venv_cola_tpu
 wandb_history.py
-3.5G	/home/huisun/.cache/huggingface
+3.5G	/home/user/.cache/huggingface
 /usr/bin/python3.11
 /usr/bin/python3.12
 /dev/vfio:

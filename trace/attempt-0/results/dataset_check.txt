@@ -1,0 +1,30 @@
+# state after attempt 0: three train shards truncated (sizes in bytes, Hub size about 319 MB each)
+c4-train.00012 201157091 (truncated)
+c4-train.00013 150809686 (truncated)
+c4-train.00015 126763589 (truncated)
+# after the fix (data_fix.sh): all 24 files complete; md5 (identical on the GPU VM):
+33fb0edeae4e4ec4627f730a3f6edea7  README.md
+4a865f0d712628433e5a0ac57836b964  en/c4-train.00000-of-01024.json.gz
+94ae3f797f5c1c33b6c296a4f87b41ce  en/c4-train.00001-of-01024.json.gz
+dff339d7ef53ccf85db69ef953acd010  en/c4-train.00002-of-01024.json.gz
+dac52a712bddb50e4b1176052cafc61d  en/c4-train.00003-of-01024.json.gz
+8f88316e68aec8584559fb75e7cd8066  en/c4-train.00004-of-01024.json.gz
+82971e2ffda0eda5e95bc83e375413d5  en/c4-train.00005-of-01024.json.gz
+7df1cd7d264729c13943d99885af2f67  en/c4-train.00006-of-01024.json.gz
+1355ce06a4e588d509acc820b0539ec0  en/c4-train.00007-of-01024.json.gz
+80686eced8da5d9f282c7644d639d8cf  en/c4-train.00008-of-01024.json.gz
+4243d9b8edfc6db0edb3cb7e0d3aaff2  en/c4-train.00009-of-01024.json.gz
+541d29f542ad5e3365951a6df7264c08  en/c4-train.00010-of-01024.json.gz
+6f0aae23193a62703a0530ad712cacc7  en/c4-train.00011-of-01024.json.gz
+557e9c7b6c84271352d029cc06701dfe  en/c4-train.00012-of-01024.json.gz
+8e5759f3ecb1be9147297b7147714d26  en/c4-train.00013-of-01024.json.gz
+603d76f6ba0ff6fd44ba60aabb814d8e  en/c4-train.00014-of-01024.json.gz
+12beb262a178c4bca521b581368b2c1e  en/c4-train.00015-of-01024.json.gz
+50693face69d5fee9f95513e57384485  en/c4-validation.00000-of-00008.json.gz
+3bf22186ce2696aef65298316fa3c1ef  en/c4-validation.00001-of-00008.json.gz
+c829d88eb59e1150f71ca8df4bec7dae  en/c4-validation.00002-of-00008.json.gz
+29fb0c166ade7a5f5d173aa90b5b01a2  en/c4-validation.00003-of-00008.json.gz
+4349fd7f83eeb1e9f6097ccdf61d62b2  en/c4-validation.00004-of-00008.json.gz
+006b44acc0431d81856c8decf5ac8e58  en/c4-validation.00005-of-00008.json.gz
+fcb43a3b37b372d5fd0dce27655c1d30  en/c4-validation.00006-of-00008.json.gz
+a1a39f3b26963135a0ca1d0fc7b96e9f  en/c4-validation.00007-of-00008.json.gz

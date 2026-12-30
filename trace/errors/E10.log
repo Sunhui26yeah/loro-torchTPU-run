@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-30T17:45:10Z on local: bin/r.sh tpu "pkill -u $USER -f 'bash data.sh'; pkill -u $USER -f 'xargs -P 8'; pkill -u $USER -x curl; ...; setsid nohup bash data_fix.sh ..."
+bin/r.sh tpu "pkill -u $USER -f 'bash data.sh'; pkill ...; ..." -> exit 255, no output (the pattern matched the remote shell that ran the command, which was killed)
+

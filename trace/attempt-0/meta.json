@@ -1,0 +1,17 @@
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "759964c7120a4cbf15b84597b529adefeda733be",
+ "branch": "main",
+ "pr": null,
+ "start_utc": "2026-12-30T17:34:19Z",
+ "end_utc": "2026-12-30T17:46:00Z",
+ "exit_code": 92,
+ "wall_time_s": 701,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)",
+ "fixes_issue": null,
+ "opened_issue": 9,
+ "note": "Failed setup step: 3 of 16 C4 train shards truncated; the stalled download was stopped at about end_utc. Fixed without a repository change by data_fix.sh (resume over HTTP/1.1, size and gzip checks), see trace/setup.log."
+}
