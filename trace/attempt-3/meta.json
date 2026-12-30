@@ -1,0 +1,55 @@
+{
+ "attempt": 3,
+ "type": "smoke",
+ "sha": "79d3c9c79d441fe30836e9eacdeb3af86f53bb12",
+ "branch": "attempt-3",
+ "pr": 39,
+ "start_utc": "2026-12-30T21:18:04Z",
+ "end_utc": "2026-12-30T21:37:04Z",
+ "exit_code": 0,
+ "wall_time_s": 1140,
+ "consistency": {
+  "S1 completes, final eval written, all losses finite": {
+   "tpu": "yes",
+   "gpu": "yes",
+   "difference": "-",
+   "threshold": "must hold",
+   "pass": true
+  },
+  "S2 training loss at update step 1": {
+   "tpu": 10.4375,
+   "gpu": 10.5,
+   "difference": 0.0625,
+   "threshold": 0.13,
+   "pass": true
+  },
+  "S3 mean training loss, update steps 401-520": {
+   "tpu": 4.735677083333333,
+   "gpu": 4.90703125,
+   "difference": 0.17135416666666714,
+   "threshold": 0.1,
+   "pass": false
+  },
+  "S4 validation perplexity at update step 500": {
+   "tpu": 106.72823051940972,
+   "gpu": 125.05879527949708,
+   "difference": 0.1465755744657536,
+   "threshold": 0.1,
+   "pass": false
+  },
+  "S4 validation perplexity at update step 521": {
+   "tpu": 102.27210010195051,
+   "gpu": 127.6354096327066,
+   "difference": 0.1987168733484186,
+   "threshold": 0.1,
+   "pass": false
+  }
+ },
+ "consistent": false,
+ "error_first_line": null,
+ "fixes_issue": [
+  36,
+  38
+ ],
+ "opened_issue": 42
+}

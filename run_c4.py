@@ -35,6 +35,29 @@ from loro_torch.loro_optim import LOROAdamW
 import importlib.util
 
 ON_TPU = (not torch.cuda.is_available()) and importlib.util.find_spec("torch_tpu") is not None
+# a micro-batch of 128 x 256 tokens does not fit in the 16 GB HBM of a TPU v5e chip ([E32] #36)
+TPU_MICRO_SPLIT = 2
+
+
+def split_loss(model, batch, labels, n_split, backward_scale=None):
+    """Token-mean loss of the whole micro-batch, computed on n_split row chunks.
+
+    Each chunk's mean loss is weighted by its share of target tokens (shifted labels != -100),
+    so the value and the gradient equal those of one forward pass over the whole micro-batch.
+    If backward_scale is given, each weighted chunk loss / backward_scale is backpropagated at
+    once, so only one chunk's activations are alive at a time."""
+    n_tok = (labels[:, 1:] != -100).sum()
+    rows = labels.shape[0]
+    step = rows // n_split
+    total = 0.0
+    for i in range(n_split):
+        sl = slice(i * step, rows if i == n_split - 1 else (i + 1) * step)
+        chunk_loss = model(**{k: v[sl] for k, v in batch.items()}, labels=labels[sl]).loss
+        part = chunk_loss * ((labels[sl, 1:] != -100).sum() / n_tok)
+        if backward_scale is not None:
+            (part / backward_scale).backward()
+        total = total + part.detach()
+    return total.to(chunk_loss.dtype)  # same dtype as the loss of one forward pass
 
 transformers.logging.set_verbosity_error()
 
@@ -245,7 +268,10 @@ def evaluate_model(
         batch = {k: v.to(device) for k, v in batch.items()}
         labels = batch["input_ids"].clone()
         labels[labels == pad_idx] = -100
-        loss = model(**batch, labels=labels).loss
+        if ON_TPU:  # same per-batch token-mean loss, in two halves
+            loss = split_loss(model, batch, labels, TPU_MICRO_SPLIT)
+        else:
+            loss = model(**batch, labels=labels).loss
         total_loss += loss.detach()
 
         evaluated_on_tokens += (batch["input_ids"] != pad_idx).sum().item() * world_size
@@ -754,10 +780,15 @@ def main(args):
         labels[labels == pad_idx] = -100
         tokens_seen += (batch["input_ids"] != pad_idx).sum().item() * world_size
 
-        loss = model(**batch, labels=labels).loss
+        if ON_TPU:  # same loss and gradient as one pass over the micro-batch, in two halves
+            loss = split_loss(
+                model, batch, labels, TPU_MICRO_SPLIT, backward_scale=args.gradient_accumulation
+            )
+        else:
+            loss = model(**batch, labels=labels).loss
 
-        scaled_loss = loss / args.gradient_accumulation
-        scaled_loss.backward()
+            scaled_loss = loss / args.gradient_accumulation
+            scaled_loss.backward()
 
         if global_step % args.gradient_accumulation != 0:
             continue

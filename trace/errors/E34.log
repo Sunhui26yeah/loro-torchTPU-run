@@ -1,0 +1,50 @@
+##### occurrence at 2026-12-30T21:21:57Z on tpu: cd ~/loro && python probe5.py  (inspect torch.tpu precision controls)
+/home/user/loro/probe5.py:3: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  o=getattr(torch.tpu,n,None); print("==",n,type(o).__name__)
+/home/user/loro/probe5.py:3: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// 'Precision' is experimental and subject to change: StableHLO precision configuration.
+  o=getattr(torch.tpu,n,None); print("==",n,type(o).__name__)
+/home/user/loro/probe5.py:3: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// eager_mode is experimental and subject to change: eager_mode is experimental and may change or be removed without notice.
+  o=getattr(torch.tpu,n,None); print("==",n,type(o).__name__)
+/home/user/loro/probe5.py:3: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// 'EagerMode' is experimental and subject to change: TPU eager execution mode configuration.
+  o=getattr(torch.tpu,n,None); print("==",n,type(o).__name__)
+== allow_excess_precision bool
+bool(x) -> bool
+
+Returns True when the argument x is true, False otherwise.
+The builtins True and False are the only two instances of the class bool.
+The class bool is a subclass of the class int, and cannot be subclassed.
+== precision function
+Context manager to set op precisions.
+
+This provides a direct binding to the StableHLO precision configuration. It is
+primarily used for operations involving matrix multiplication (e.g.,
+matmul and convolution). On TPU, float32 matrix multiplications are natively
+executed in bfloat16. This context manager allows you to increase the
+precision of these operations, mapping directly to StableHLO precision
+settings.
+
+This setting overrides `torch.set_float32_matmul_precision`, the global knob
+for controlling matmul precision in PyTorch, with a local context. While
+StableHLO ops are generally stable, their lowering to device-specific ISA is
+not fully documented, and as a result, precision may vary
+== Precision pybind11_type
+Members:
+
+DEFAULT
+
+HIGH
+
+HIGHEST
+== eager_mode EagerMode
+Eager execution mode for TPU operations.
+== EagerMode EnumType
+Eager execution mode for TPU operations.
+== set_eager_mode function
+Context manager for setting the eager mode.
+
+.. note::
+  Unsupported inside `torch.compile` regions because a compiled graph cannot
+  select how to dispatch eager ops.
+value/call: False
+precision members: []
+
