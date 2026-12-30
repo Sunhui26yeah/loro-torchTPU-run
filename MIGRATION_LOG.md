@@ -17,6 +17,8 @@ Both match the target hardware of the task.
 - 2026-12-30 18:20Z: smoke criterion S2 threshold corrected from 0.05 to 0.13 nats (two bf16 steps of the logged loss near 10.5) before any TPU result existed; found by a self-test of the comparison script on the GPU smoke log. The full-run criteria C1-C4 are unchanged.
 - 2026-12-30 18:14Z: GPU full run estimated at 6.8 h (> 5 h); both VMs stopped and decision requested by email.
 - 2026-12-30T21:00:48Z: user decision (in the session): option A, run the GPU full run as is (about 6.8 h, about $5.80).
+- 2026-12-30T21:40Z: attempt 3 completed but failed the smoke check (S3, S4) because of a loss spike in the GPU smoke reference at steps 325-339; evidence and options emailed (#42).
+- 2026-12-30T22:03:55Z: user decision (in the session): option 1, attempt 3 counts as passing the smoke stage; launch the TPU full run. Smoke and full criteria in SELECTION.md are unchanged.
 
 ## Attempts
 
@@ -25,5 +27,6 @@ Both match the target hardware of the task.
 
 ## Excluded intervals (training runs, waits) for agent operation time (UTC)
 
+- 2026-12-30T21:40:21Z - 2026-12-30T22:03:55Z: wait for the user's decision on the smoke check
 - 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
 
