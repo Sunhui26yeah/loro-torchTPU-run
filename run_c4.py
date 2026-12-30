@@ -256,6 +256,8 @@ def evaluate_model(
     eval_time = time.time() - eval_time
 
     # Gather losses across all GPUs
+    if ON_TPU:  # no torch.distributed backend for TPU tensors: gather a CPU copy with gloo
+        total_loss = total_loss.cpu()
     gathered_losses = [torch.zeros_like(total_loss) for _ in range(world_size)]
     dist.all_gather(gathered_losses, total_loss)
     total_loss = sum([t.item() for t in gathered_losses]) / world_size
