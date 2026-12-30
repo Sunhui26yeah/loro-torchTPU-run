@@ -31,6 +31,11 @@ from galore_torch import GaLoreAdamW, GaLoreAdamW8bit, GaLoreAdafactor
 
 from loro_torch.loro_optim import LOROAdamW
 
+# TorchTPU: run on the TPU when this torch build has no CUDA and torch_tpu is installed
+import importlib.util
+
+ON_TPU = (not torch.cuda.is_available()) and importlib.util.find_spec("torch_tpu") is not None
+
 transformers.logging.set_verbosity_error()
 
 
@@ -269,17 +274,20 @@ def main(args):
     global_rank = int(os.environ["RANK"])
     local_rank = int(os.environ["LOCAL_RANK"])
     world_size = int(os.environ["WORLD_SIZE"])
-    torch.cuda.set_device(local_rank)
+    if ON_TPU:
+        torch.accelerator.set_device_index(local_rank)
+    else:
+        torch.cuda.set_device(local_rank)
 
     logger.add(sys.stdout, level="DEBUG", colorize=False, backtrace=True, diagnose=True)
     logger.info(
-        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.cuda.current_device()}"
+        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if ON_TPU else torch.cuda.current_device()}"
     )
 
     dist.init_process_group(backend="nccl", rank=global_rank, world_size=world_size)
 
     logger.info("Process group initialized")
-    device = f"cuda:{local_rank}"
+    device = f"tpu:{local_rank}" if ON_TPU else f"cuda:{local_rank}"
     print(f"Rank {global_rank} using device {device}")
 
     args.num_cuda = torch.cuda.device_count()
