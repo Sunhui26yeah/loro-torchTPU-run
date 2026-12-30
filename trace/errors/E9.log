@@ -1,0 +1,400 @@
+##### occurrence at 2026-12-30T17:43:09Z on gpu: bash ~/loro/run_gpu.sh smoke  (original command of scripts/loro_c4/llama_60m.sh, --batch_size 256 --total_batch_size 512, + smoke caps)
++ CUDA_VISIBLE_DEVICES=0
++ torchrun --standalone --nproc_per_node 1 run_c4.py --single_gpu --model_config configs/llama_60m.json --dtype bfloat16 --batch_size 256 --total_batch_size 512 --num_training_steps 10000 --save_every 1000 --eval_every 1000 --lr 0.01 --scheduler cosine_restart --warmup_steps 1000 --min_lr_ratio 0.1 --cosine_restart_freq 500 --lr_adjust_steps -1000 --weight_decay 0 --optimizer loro_adamw --loro_refresh all --loro_refresh_freq 500 --loro_scope all --loro_init xavier --loro_attn_rank 128 --loro_mlp_rank 128 --loro_type loro --loro_freq 500 --loro_lr_scaler -1 --num_training_steps 520 --eval_every 500
+master_addr is only used for static rdzv_backend and when rdzv_endpoint is not specified.
+Starting script
+2026-12-30 17:39:17.541 | INFO     | peft_pretraining.args_utils:check_args_torchrun_main:36 - save_dir not specified, using checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+
+2026-12-30 17:39:17.541 | INFO     | peft_pretraining.args_utils:check_args_torchrun_main:40 - Logging to checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1/log_2026-12-30_17-39-17.txt
+
+
+
+Experiment = loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+
+
+2026-12-30 17:39:17.546 | INFO     | __main__:main:275 - Global rank 0, local rank 0, device: 0
+2026-12-30 17:39:17.546 | INFO     | __main__:main:275 - Global rank 0, local rank 0, device: 0
+2026-12-30 17:39:17.598 | INFO     | __main__:main:281 - Process group initialized
+2026-12-30 17:39:17.598 | INFO     | __main__:main:281 - Process group initialized
+Rank 0 using device cuda:0
+
+
+# CUDA visible devices: 1
+
+
+2026-12-30 17:39:17.598 | WARNING  | __main__:main:323 - 
+Wandb API key not found, skipping wandb initialization
+
+2026-12-30 17:39:17.598 | WARNING  | __main__:main:323 - 
+Wandb API key not found, skipping wandb initialization
+
+2026-12-30 17:39:17.598 | INFO     | __main__:main:326 - Using dist with rank 0 (only rank 0 will log)
+2026-12-30 17:39:17.598 | INFO     | __main__:main:326 - Using dist with rank 0 (only rank 0 will log)
+2026-12-30 17:39:17.599 | INFO     | __main__:main:327 - ****************************************
+2026-12-30 17:39:17.599 | INFO     | __main__:main:327 - ****************************************
+2026-12-30 17:39:17.599 | INFO     | __main__:main:328 - Starting training with the arguments
+2026-12-30 17:39:17.599 | INFO     | __main__:main:328 - Starting training with the arguments
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - model_config                   configs/llama_60m.json
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - model_config                   configs/llama_60m.json
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - use_hf_model                   False
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - use_hf_model                   False
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - continue_from                  None
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - continue_from                  None
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - batch_size                     256
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - batch_size                     256
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - gradient_accumulation          2
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - gradient_accumulation          2
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - total_batch_size               512
+2026-12-30 17:39:17.599 | INFO     | __main__:main:330 - total_batch_size               512
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - max_length                     256
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - max_length                     256
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - optimizer                      loro_adamw
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - optimizer                      loro_adamw
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr                             0.01
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr                             0.01
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - scheduler                      cosine_restart
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - scheduler                      cosine_restart
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - cosine_restart_freq            500
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - cosine_restart_freq            500
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - cosine_restart_warmup          5
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - cosine_restart_warmup          5
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr_jag_after_warmup            False
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr_jag_after_warmup            False
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr_adjust_steps                -1000
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - lr_adjust_steps                -1000
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - min_lr_ratio                   0.1
+2026-12-30 17:39:17.600 | INFO     | __main__:main:330 - min_lr_ratio                   0.1
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - activation_checkpointing       False
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - activation_checkpointing       False
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - weight_decay                   0.0
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - weight_decay                   0.0
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - warmup_steps                   1000
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - warmup_steps                   1000
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - eval_every                     500
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - eval_every                     500
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - num_training_steps             520
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - num_training_steps             520
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - max_train_tokens               None
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - max_train_tokens               None
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_every                     1000
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_every                     1000
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_ckpt                      False
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_ckpt                      False
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_dir                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 17:39:17.601 | INFO     | __main__:main:330 - save_dir                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - tags                           None
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - tags                           None
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - dtype                          bfloat16
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - dtype                          bfloat16
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - workers                        8
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - workers                        8
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - seed                           0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - seed                           0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - name                           test
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - name                           test
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - grad_clipping                  0.0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - grad_clipping                  0.0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - beta1                          0.0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - beta1                          0.0
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - rank                           128
+2026-12-30 17:39:17.602 | INFO     | __main__:main:330 - rank                           128
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - update_proj_gap                50
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - update_proj_gap                50
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - galore_scale                   1.0
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - galore_scale                   1.0
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - proj_type                      std
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - proj_type                      std
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_type                      loro
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_type                      loro
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_freq                      500
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_freq                      500
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_refresh                   all
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_refresh                   all
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_refresh_freq              500
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_refresh_freq              500
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_attn_rank                 128
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_attn_rank                 128
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_mlp_rank                  128
+2026-12-30 17:39:17.603 | INFO     | __main__:main:330 - loro_mlp_rank                  128
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_init                      xavier
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_init                      xavier
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_scope                     all
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_scope                     all
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_lr_scaler                 -1
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_lr_scaler                 -1
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_mlp_dense                 False
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - loro_mlp_dense                 False
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - single_gpu                     True
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - single_gpu                     True
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - desc                           loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - desc                           loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - timestamp                      2026-12-30_17-39-17
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - timestamp                      2026-12-30_17-39-17
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - log_path                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1/log_2026-12-30_17-39-17.txt
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - log_path                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1/log_2026-12-30_17-39-17.txt
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - num_cuda                       1
+2026-12-30 17:39:17.604 | INFO     | __main__:main:330 - num_cuda                       1
+2026-12-30 17:39:17.605 | INFO     | __main__:main:331 - ****************************************
+2026-12-30 17:39:17.605 | INFO     | __main__:main:331 - ****************************************
+
+Downloading data:   0%|          | 0/16 [00:00<?, ?files/s]
+Downloading data: 100%|██████████| 16/16 [00:00<00:00, 11196.01files/s]
+
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 4640 examples [00:00, 28110.78 examples/s]
+Generating validation split: 9120 examples [00:00, 28135.33 examples/s]
+Generating validation split: 13718 examples [00:00, 28536.95 examples/s]
+Generating validation split: 18229 examples [00:00, 28159.53 examples/s]
+Generating validation split: 22910 examples [00:00, 28363.66 examples/s]
+Generating validation split: 27647 examples [00:00, 28705.97 examples/s]
+Generating validation split: 32282 examples [00:01, 28523.29 examples/s]
+Generating validation split: 36991 examples [00:01, 28878.55 examples/s]
+Generating validation split: 41615 examples [00:01, 28797.35 examples/s]
+Generating validation split: 45576 examples [00:01, 28313.93 examples/s]
+Generating validation split: 50283 examples [00:01, 28613.99 examples/s]
+Generating validation split: 54863 examples [00:01, 28623.27 examples/s]
+Generating validation split: 59296 examples [00:02, 28510.57 examples/s]
+Generating validation split: 63851 examples [00:02, 28636.28 examples/s]
+Generating validation split: 68427 examples [00:02, 28706.69 examples/s]
+Generating validation split: 73008 examples [00:02, 28446.69 examples/s]
+Generating validation split: 77420 examples [00:02, 28288.58 examples/s]
+Generating validation split: 82180 examples [00:02, 28728.34 examples/s]
+Generating validation split: 86805 examples [00:03, 28899.99 examples/s]
+Generating validation split: 91152 examples [00:03, 28855.05 examples/s]
+Generating validation split: 95608 examples [00:03, 28561.39 examples/s]
+Generating validation split: 100004 examples [00:03, 28355.11 examples/s]
+Generating validation split: 104643 examples [00:03, 28573.20 examples/s]
+Generating validation split: 109202 examples [00:03, 28594.11 examples/s]
+Generating validation split: 113930 examples [00:03, 28959.75 examples/s]
+Generating validation split: 118503 examples [00:04, 28969.12 examples/s]
+Generating validation split: 122879 examples [00:04, 28576.06 examples/s]
+Generating validation split: 127285 examples [00:04, 28423.16 examples/s]
+Generating validation split: 131793 examples [00:04, 28141.08 examples/s]
+Generating validation split: 136294 examples [00:04, 28220.08 examples/s]
+Generating validation split: 141385 examples [00:04, 28418.57 examples/s]
+Generating validation split: 146013 examples [00:05, 28701.17 examples/s]
+Generating validation split: 150621 examples [00:05, 28818.27 examples/s]
+Generating validation split: 155223 examples [00:05, 28877.01 examples/s]
+Generating validation split: 159636 examples [00:05, 28307.88 examples/s]
+Generating validation split: 164191 examples [00:05, 28387.47 examples/s]
+Generating validation split: 168666 examples [00:05, 28316.02 examples/s]
+Generating validation split: 173248 examples [00:06, 28523.42 examples/s]
+Generating validation split: 177997 examples [00:06, 28959.29 examples/s]
+Generating validation split: 182304 examples [00:06, 28761.58 examples/s]
+Generating validation split: 186784 examples [00:06, 28335.73 examples/s]
+Generating validation split: 191254 examples [00:06, 28300.12 examples/s]
+Generating validation split: 195827 examples [00:06, 28499.99 examples/s]
+Generating validation split: 200211 examples [00:07, 28311.30 examples/s]
+Generating validation split: 204707 examples [00:07, 28264.11 examples/s]
+Generating validation split: 209291 examples [00:07, 28179.09 examples/s]
+Generating validation split: 213819 examples [00:07, 28277.10 examples/s]
+Generating validation split: 218459 examples [00:07, 28552.45 examples/s]
+Generating validation split: 223099 examples [00:07, 28733.40 examples/s]
+Generating validation split: 227622 examples [00:07, 28661.86 examples/s]
+Generating validation split: 232407 examples [00:08, 28257.29 examples/s]
+Generating validation split: 236766 examples [00:08, 28054.71 examples/s]
+Generating validation split: 241467 examples [00:08, 28395.36 examples/s]
+Generating validation split: 245878 examples [00:08, 28222.01 examples/s]
+Generating validation split: 250231 examples [00:08, 28034.86 examples/s]
+Generating validation split: 254750 examples [00:08, 28190.64 examples/s]
+Generating validation split: 259358 examples [00:09, 28159.19 examples/s]
+Generating validation split: 263976 examples [00:09, 28256.46 examples/s]
+Generating validation split: 268507 examples [00:09, 23399.82 examples/s]
+Generating validation split: 273210 examples [00:09, 25010.21 examples/s]
+Generating validation split: 278046 examples [00:09, 26119.50 examples/s]
+Generating validation split: 282430 examples [00:10, 26551.85 examples/s]
+Generating validation split: 287109 examples [00:10, 27216.38 examples/s]
+Generating validation split: 291701 examples [00:10, 27728.72 examples/s]
+Generating validation split: 296453 examples [00:10, 28085.23 examples/s]
+Generating validation split: 300842 examples [00:10, 28033.15 examples/s]
+Generating validation split: 305484 examples [00:10, 28340.90 examples/s]
+Generating validation split: 310235 examples [00:10, 28812.76 examples/s]
+Generating validation split: 314758 examples [00:11, 28754.98 examples/s]
+Generating validation split: 319032 examples [00:11, 28995.21 examples/s]
+Generating validation split: 323691 examples [00:11, 28997.72 examples/s]
+Generating validation split: 328405 examples [00:11, 29259.70 examples/s]
+Generating validation split: 332831 examples [00:11, 28901.88 examples/s]
+Generating validation split: 337451 examples [00:11, 28715.42 examples/s]
+Generating validation split: 342141 examples [00:12, 28955.31 examples/s]
+Generating validation split: 346822 examples [00:12, 29176.63 examples/s]
+Generating validation split: 351501 examples [00:12, 29298.47 examples/s]
+Generating validation split: 356081 examples [00:12, 29227.43 examples/s]
+Generating validation split: 360537 examples [00:12, 28913.23 examples/s]
+Generating validation split: 364608 examples [00:12, 28655.84 examples/s]
+Generating validation split: 364608 examples [00:12, 28345.03 examples/s]
+2026-12-30 17:42:51.170 | INFO     | __main__:main:343 - Shuffling data with seed 42
+2026-12-30 17:42:51.170 | INFO     | __main__:main:343 - Shuffling data with seed 42
+/home/user/loro/venv/lib/python3.8/site-packages/huggingface_hub/file_download.py:795: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+Update steps:   0%|                                     | 0/520 [00:00<?, ?it/s]layer.0.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.0.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.0.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.1.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.1.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.1.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.2.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.2.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.2.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.3.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.3.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.3.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.4.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.4.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.4.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.5.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.5.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.5.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.6.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.6.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.6.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.7.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.7.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.7.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+
+LowRankLinear modules are set successfully!
+Self-attention rank: 128, MLP rank: 128.
+Full param: 58.0736 M = 0.0580736 G
+Low-rank param: 42.770944 M = 0.042770944 G
+Cprs rate: 73.64955%
+
+/home/user/loro/LORO-main/loro_torch/loro_optim.py:151: FutureWarning: This implementation of AdamW is deprecated and will be removed in a future version. Use the PyTorch implementation torch.optim.AdamW instead, or set `no_deprecation_warning=True` to disable this warning
+  warnings.warn(
+2026-12-30 17:43:00.144 | INFO     | __main__:main:628 - 
+LlamaForCausalLM(
+  (model): LlamaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=31999)
+    (layers): ModuleList(
+      (0-7): 8 x LlamaDecoderLayer(
+        (self_attn): LlamaAttention(
+          (q_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (k_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (v_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (o_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): LlamaMLP(
+          (gate_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (down_proj): LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+          (up_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (act_fn): SiLUActivation()
+        )
+        (input_layernorm): LlamaRMSNorm()
+        (post_attention_layernorm): LlamaRMSNorm()
+      )
+    )
+    (norm): LlamaRMSNorm()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-30 17:43:00.144 | INFO     | __main__:main:628 - 
+LlamaForCausalLM(
+  (model): LlamaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=31999)
+    (layers): ModuleList(
+      (0-7): 8 x LlamaDecoderLayer(
+        (self_attn): LlamaAttention(
+          (q_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (k_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (v_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (o_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): LlamaMLP(
+          (gate_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (down_proj): LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+          (up_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (act_fn): SiLUActivation()
+        )
+        (input_layernorm): LlamaRMSNorm()
+        (post_attention_layernorm): LlamaRMSNorm()
+      )
+    )
+    (norm): LlamaRMSNorm()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-30 17:43:00.145 | INFO     | __main__:main:629 - Total params: 42.77M
+2026-12-30 17:43:00.145 | INFO     | __main__:main:629 - Total params: 42.77M
+2026-12-30 17:43:00.145 | INFO     | __main__:main:632 - Trainable params: 42.77M
+2026-12-30 17:43:00.145 | INFO     | __main__:main:632 - Trainable params: 42.77M
+2026-12-30 17:43:00.145 | INFO     | __main__:main:635 - Saving model to checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1 every 1000 update steps
+2026-12-30 17:43:00.145 | INFO     | __main__:main:635 - Saving model to checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1 every 1000 update steps
+Traceback (most recent call last):
+  File "run_c4.py", line 1023, in <module>
+    main(args)
+  File "run_c4.py", line 740, in main
+    loss = model(**batch, labels=labels).loss
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user/loro/LORO-main/peft_pretraining/modeling_llama.py", line 700, in forward
+    shift_logits = logits[..., :-1, :].contiguous()
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.89 GiB (GPU 0; 22.03 GiB total capacity; 19.76 GiB already allocated; 1.93 GiB free; 19.87 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+
+Update steps:   0%|                                     | 0/520 [00:09<?, ?it/s]
+ERROR:torch.distributed.elastic.multiprocessing.api:failed (exitcode: 1) local_rank: 0 (pid: 1656) of binary: /home/user/loro/venv/bin/python
+Traceback (most recent call last):
+  File "/home/user/loro/venv/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 346, in wrapper
+    return f(*args, **kwargs)
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/distributed/run.py", line 794, in main
+    run(args)
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/distributed/run.py", line 785, in run
+    elastic_launch(
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 134, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/user/loro/venv/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 250, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+run_c4.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-30_17:43:09
+  host      : issta-g2.c.huis-project-477518.internal
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1656)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+
