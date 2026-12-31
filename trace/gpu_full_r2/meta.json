@@ -1,0 +1,11 @@
+{
+ "run": "gpu_full_r2",
+ "host": "issta-g2 (NVIDIA L4)",
+ "code": "LORO-main @ 4da57b6 (original)",
+ "start_utc": "2026-12-30T23:38:05Z",
+ "end_utc": "2026-12-31T01:00:13Z",
+ "exit_code": 1,
+ "stopped_by_hand": true,
+ "note": "GPU full reference rerun R2 (original code, identical command). Bit-identical to try 1 at update steps 1..2033; failed the SELECTION.md Amendment 2 test (eval loss 6.8853 at step 2000 > 6.7933 at step 1000); stopped by hand at update step ~2030.",
+ "wall_time_s": 4928
+}

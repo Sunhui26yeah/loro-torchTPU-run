@@ -1,0 +1,6 @@
+##### occurrence at 2026-12-31T01:02:24Z on gpu: cd ~/loro/LORO-main/checkpoints/loro_adamw-c4/*/
+$ ssh gpu "cd ~/loro/LORO-main/checkpoints/loro_adamw-c4/*/; head -1 train_stats_2026-12-30_23-38-11.csv; ..."
+bash: line 1: cd: too many arguments
+head: cannot open 'train_stats_2026-12-30_23-38-11.csv' for reading: No such file or directory
+(the diagnostic run created a second results folder, so the glob matched two folders)
+

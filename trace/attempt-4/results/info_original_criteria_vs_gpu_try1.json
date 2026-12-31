@@ -1,0 +1,58 @@
+{
+ "C1 final validation perplexity (update step 10001 / 3000)": {
+  "tpu": 34.43530302056623,
+  "gpu": 1176.3557619922533,
+  "difference": 0.9707271353334069,
+  "threshold": 0.02,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 1000": {
+  "tpu": 69.80709452022676,
+  "gpu": 891.8936347057042,
+  "difference": 0.9217315924187969,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 2000": {
+  "tpu": 53.56238880045728,
+  "gpu": 977.80770892059,
+  "difference": 0.9452219610135972,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 3000": {
+  "tpu": 47.41916311077745,
+  "gpu": 1176.3557619922533,
+  "difference": 0.9596897769850941,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 number of in-loop evaluations compared": {
+  "tpu": 3,
+  "gpu": 10,
+  "difference": "-",
+  "threshold": "10",
+  "unit": "",
+  "pass": false
+ },
+ "C3 mean training loss, update steps 9001-10000": {
+  "tpu": 3.548859375,
+  "gpu": 0.0,
+  "difference": 3.548859375,
+  "threshold": 0.03,
+  "unit": "nats",
+  "pass": false
+ },
+ "C4 all logged losses finite": {
+  "tpu": "yes",
+  "gpu": "yes",
+  "difference": "-",
+  "threshold": "must hold",
+  "unit": "",
+  "pass": true
+ }
+}

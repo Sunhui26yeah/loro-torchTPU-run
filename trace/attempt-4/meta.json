@@ -1,0 +1,45 @@
+{
+ "attempt": 4,
+ "type": "full",
+ "sha": "cbeab3b33b0bb206667f4c0bbe290a2dfac228d5",
+ "branch": "attempt-4",
+ "pr": 44,
+ "start_utc": "2026-12-30T22:21:26Z",
+ "end_utc": "2026-12-31T03:24:04Z",
+ "exit_code": 0,
+ "wall_time_s": 18158,
+ "consistency": {
+  "C1prime final validation perplexity (update step 10001) vs paper Table 1": {
+   "tpu": 34.43530302056623,
+   "gpu": 33.96,
+   "difference": 0.013995966447768841,
+   "threshold": 0.03,
+   "unit": "relative",
+   "pass": true
+  },
+  "C3prime mean training loss, update steps 826-925 (GPU try 1, before its divergence)": {
+   "tpu": 4.305,
+   "gpu": 4.2971875,
+   "difference": 0.0078125,
+   "threshold": 0.03,
+   "unit": "nats",
+   "pass": true
+  },
+  "C4 all logged losses finite": {
+   "tpu": "yes",
+   "gpu": "yes",
+   "difference": "-",
+   "threshold": "must hold",
+   "unit": "",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": [
+  42
+ ],
+ "opened_issue": null,
+ "criteria": "SELECTION.md Amendment 2 fallback (C1prime vs paper Table 1, C3prime vs GPU try 1 steps 826-925, C4); the GPU reference reruns diverged (#47)",
+ "info_original_criteria": "results/info_original_criteria_vs_gpu_try1.json (fail against the diverged GPU run, for information only)"
+}

@@ -1,0 +1,26 @@
+{
+ "C1prime final validation perplexity (update step 10001) vs paper Table 1": {
+  "tpu": 34.43530302056623,
+  "gpu": 33.96,
+  "difference": 0.013995966447768841,
+  "threshold": 0.03,
+  "unit": "relative",
+  "pass": true
+ },
+ "C3prime mean training loss, update steps 826-925 (GPU try 1, before its divergence)": {
+  "tpu": 4.305,
+  "gpu": 4.2971875,
+  "difference": 0.0078125,
+  "threshold": 0.03,
+  "unit": "nats",
+  "pass": true
+ },
+ "C4 all logged losses finite": {
+  "tpu": "yes",
+  "gpu": "yes",
+  "difference": "-",
+  "threshold": "must hold",
+  "unit": "",
+  "pass": true
+ }
+}
