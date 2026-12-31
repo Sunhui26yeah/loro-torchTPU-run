@@ -1,0 +1,106 @@
+{
+ "C1 final validation perplexity (update step 10001 / 10001)": {
+  "tpu": 34.43530302056623,
+  "gpu": 1161.671044749955,
+  "difference": 0.970357096205339,
+  "threshold": 0.02,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 1000": {
+  "tpu": 69.80709452022676,
+  "gpu": 891.8936347057042,
+  "difference": 0.9217315924187969,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 2000": {
+  "tpu": 53.56238880045728,
+  "gpu": 977.80770892059,
+  "difference": 0.9452219610135972,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 3000": {
+  "tpu": 47.41916311077745,
+  "gpu": 1176.3557619922533,
+  "difference": 0.9596897769850941,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 4000": {
+  "tpu": 43.70787474492806,
+  "gpu": 1255.0433156695444,
+  "difference": 0.9651742101653195,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 5000": {
+  "tpu": 41.161753336740574,
+  "gpu": 1217.279165640897,
+  "difference": 0.9661854449672859,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 6000": {
+  "tpu": 39.015770667267866,
+  "gpu": 1210.2200387068558,
+  "difference": 0.9677614240225629,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 7000": {
+  "tpu": 37.288332538547586,
+  "gpu": 1174.3510250588392,
+  "difference": 0.968247711507997,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 8000": {
+  "tpu": 35.89531189162524,
+  "gpu": 1165.8218235677095,
+  "difference": 0.9692102934033466,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 9000": {
+  "tpu": 34.913892542583255,
+  "gpu": 1162.301585785763,
+  "difference": 0.9699614170972847,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C2 validation perplexity at update step 10000": {
+  "tpu": 34.43530302056623,
+  "gpu": 1161.671044749955,
+  "difference": 0.970357096205339,
+  "threshold": 0.05,
+  "unit": "relative",
+  "pass": false
+ },
+ "C3 mean training loss, update steps 9001-10000": {
+  "tpu": 3.548859375,
+  "gpu": 7.073875,
+  "difference": 3.525015625,
+  "threshold": 0.03,
+  "unit": "nats",
+  "pass": false
+ },
+ "C4 all logged losses finite": {
+  "tpu": "yes",
+  "gpu": "yes",
+  "difference": "-",
+  "threshold": "must hold",
+  "unit": "",
+  "pass": true
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "run": "gpu_full",
+ "host": "issta-g2 (NVIDIA L4)",
+ "code": "LORO-main @ 4da57b6 (original)",
+ "start_utc": "2026-12-31T01:42:38Z",
+ "end_utc": "2026-12-31T08:09:15Z",
+ "exit_code": 0,
+ "stopped_by_hand": false,
+ "note": "GPU full reference R3 (original code, identical command, run to completion at the user's request). Bit-identical to try 1 and R2 (deterministic); diverged at update steps 926-945 (#47); final validation PPL 1161.7 (eval loss 7.0576).",
+ "wall_time_s": 23197
+}
