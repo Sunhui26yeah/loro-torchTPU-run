@@ -1,0 +1,5 @@
+##### occurrence at 2026-12-31T00:13:32Z on local: bin/cpto.sh to gpu vmfiles/run_gpu_diag.sh vmfiles/diag_launch.sh
+$ bin/cpto.sh to gpu vmfiles/run_gpu_diag.sh vmfiles/diag_launch.sh
+rsync(36069): error: unexpected end of file
+(cpto.sh takes SRC DST; the second file was used as the remote destination path)
+
