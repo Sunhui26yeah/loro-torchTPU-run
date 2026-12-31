@@ -1,0 +1,199 @@
+diff --git a/loro_torch/loro_optim.py b/loro_torch/loro_optim.py
+index 47ecced..31364fa 100755
+--- a/loro_torch/loro_optim.py
++++ b/loro_torch/loro_optim.py
+@@ -116,7 +116,13 @@ def get_loro_update_fn(type):
+             S_aug = torch.zeros(2 * r, 2 * r).to(Sigma)
+             S_aug[:r, :r] = Rm @ Rn.T
+ 
+-            U_sig, S_sig, V_sig = torch.svd(S_aug - lr * Sigma)
++            if S_aug.device.type == "tpu":
++                # TorchTPU's SVD is far less accurate than float32 LAPACK / cuSOLVER;
++                # this 2r x 2r SVD runs on the CPU and its factors move back
++                U_sig, S_sig, V_sig = torch.svd((S_aug - lr * Sigma).cpu())
++                U_sig, S_sig, V_sig = U_sig.to(S_aug), S_sig.to(S_aug), V_sig.to(S_aug)
++            else:
++                U_sig, S_sig, V_sig = torch.svd(S_aug - lr * Sigma)
+             del Sigma, S_aug
+             S_sig_sqrt = S_sig.pow(0.5).diag()[:, :r]
+             M_new = torch.cat([U, Q2], dim=1) @ U_sig @ S_sig_sqrt
+diff --git a/run_c4.py b/run_c4.py
+index 4103d56..59daff7 100644
+--- a/run_c4.py
++++ b/run_c4.py
+@@ -31,6 +31,34 @@ from galore_torch import GaLoreAdamW, GaLoreAdamW8bit, GaLoreAdafactor
+ 
+ from loro_torch.loro_optim import LOROAdamW
+ 
++# TorchTPU: run on the TPU when this torch build has no CUDA and torch_tpu is installed
++import importlib.util
++
++ON_TPU = (not torch.cuda.is_available()) and importlib.util.find_spec("torch_tpu") is not None
++# a micro-batch of 128 x 256 tokens does not fit in the 16 GB HBM of a TPU v5e chip ([E32] #36)
++TPU_MICRO_SPLIT = 2
++
++
++def split_loss(model, batch, labels, n_split, backward_scale=None):
++    """Token-mean loss of the whole micro-batch, computed on n_split row chunks.
++
++    Each chunk's mean loss is weighted by its share of target tokens (shifted labels != -100),
++    so the value and the gradient equal those of one forward pass over the whole micro-batch.
++    If backward_scale is given, each weighted chunk loss / backward_scale is backpropagated at
++    once, so only one chunk's activations are alive at a time."""
++    n_tok = (labels[:, 1:] != -100).sum()
++    rows = labels.shape[0]
++    step = rows // n_split
++    total = 0.0
++    for i in range(n_split):
++        sl = slice(i * step, rows if i == n_split - 1 else (i + 1) * step)
++        chunk_loss = model(**{k: v[sl] for k, v in batch.items()}, labels=labels[sl]).loss
++        part = chunk_loss * ((labels[sl, 1:] != -100).sum() / n_tok)
++        if backward_scale is not None:
++            (part / backward_scale).backward()
++        total = total + part.detach()
++    return total.to(chunk_loss.dtype)  # same dtype as the loss of one forward pass
++
+ transformers.logging.set_verbosity_error()
+ 
+ 
+@@ -240,17 +268,22 @@ def evaluate_model(
+         batch = {k: v.to(device) for k, v in batch.items()}
+         labels = batch["input_ids"].clone()
+         labels[labels == pad_idx] = -100
+-        loss = model(**batch, labels=labels).loss
++        if ON_TPU:  # same per-batch token-mean loss, in two halves
++            loss = split_loss(model, batch, labels, TPU_MICRO_SPLIT)
++        else:
++            loss = model(**batch, labels=labels).loss
+         total_loss += loss.detach()
+ 
+         evaluated_on_tokens += (batch["input_ids"] != pad_idx).sum().item() * world_size
+ 
+     total_loss = total_loss / total_batches
+ 
+-    torch.cuda.synchronize()
++    torch.accelerator.synchronize() if ON_TPU else torch.cuda.synchronize()
+     eval_time = time.time() - eval_time
+ 
+     # Gather losses across all GPUs
++    if ON_TPU:  # no torch.distributed backend for TPU tensors: gather a CPU copy with gloo
++        total_loss = total_loss.cpu()
+     gathered_losses = [torch.zeros_like(total_loss) for _ in range(world_size)]
+     dist.all_gather(gathered_losses, total_loss)
+     total_loss = sum([t.item() for t in gathered_losses]) / world_size
+@@ -261,6 +294,11 @@ def evaluate_model(
+ def main(args):
+     Warning(f"\nSave_ckpt = {args.save_ckpt}, Save_dir = {args.save_dir}.\n")
+ 
++    if ON_TPU:
++        # TorchTPU defaults float32 matmuls to 'medium' (bf16 passes); the GPU run uses
++        # full float32 (PyTorch default 'highest') for LORO's float32 QR / solve / SVD step
++        torch.set_float32_matmul_precision("highest")
++
+     torch.manual_seed(args.seed)
+     np.random.seed(args.seed)
+     random.seed(args.seed)
+@@ -269,17 +307,22 @@ def main(args):
+     global_rank = int(os.environ["RANK"])
+     local_rank = int(os.environ["LOCAL_RANK"])
+     world_size = int(os.environ["WORLD_SIZE"])
+-    torch.cuda.set_device(local_rank)
++    if ON_TPU:
++        torch.accelerator.set_device_index(local_rank)
++    else:
++        torch.cuda.set_device(local_rank)
+ 
+     logger.add(sys.stdout, level="DEBUG", colorize=False, backtrace=True, diagnose=True)
+     logger.info(
+-        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.cuda.current_device()}"
++        f"Global rank {global_rank}, local rank {local_rank}, device: {torch.accelerator.current_device_index() if ON_TPU else torch.cuda.current_device()}"
+     )
+ 
+-    dist.init_process_group(backend="nccl", rank=global_rank, world_size=world_size)
++    dist.init_process_group(
++        backend="gloo" if ON_TPU else "nccl", rank=global_rank, world_size=world_size
++    )
+ 
+     logger.info("Process group initialized")
+-    device = f"cuda:{local_rank}"
++    device = f"tpu:{local_rank}" if ON_TPU else f"cuda:{local_rank}"
+     print(f"Rank {global_rank} using device {device}")
+ 
+     args.num_cuda = torch.cuda.device_count()
+@@ -737,10 +780,15 @@ def main(args):
+         labels[labels == pad_idx] = -100
+         tokens_seen += (batch["input_ids"] != pad_idx).sum().item() * world_size
+ 
+-        loss = model(**batch, labels=labels).loss
++        if ON_TPU:  # same loss and gradient as one pass over the micro-batch, in two halves
++            loss = split_loss(
++                model, batch, labels, TPU_MICRO_SPLIT, backward_scale=args.gradient_accumulation
++            )
++        else:
++            loss = model(**batch, labels=labels).loss
+ 
+-        scaled_loss = loss / args.gradient_accumulation
+-        scaled_loss.backward()
++            scaled_loss = loss / args.gradient_accumulation
++            scaled_loss.backward()
+ 
+         if global_step % args.gradient_accumulation != 0:
+             continue
+@@ -782,9 +830,14 @@ def main(args):
+         update_time = time.time() - update_time
+ 
+         # verbose logging
+-        torch.cuda.synchronize()
+-        max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
+-        torch.cuda.reset_max_memory_allocated()
++        if ON_TPU:
++            torch.accelerator.synchronize()
++            max_memory_GB = torch.accelerator.max_memory_allocated() / 1024**3
++            torch.accelerator.reset_peak_memory_stats()
++        else:
++            torch.cuda.synchronize()
++            max_memory_GB = torch.cuda.max_memory_allocated() / 1024**3
++            torch.cuda.reset_max_memory_allocated()
+ 
+         if update_step % 1000 == 0 or update_step < 10:
+             print(
+diff --git a/scripts/tpu/run_tpu.sh b/scripts/tpu/run_tpu.sh
+new file mode 100755
+index 0000000..bca814f
+--- /dev/null
++++ b/scripts/tpu/run_tpu.sh
+@@ -0,0 +1,34 @@
++#!/bin/bash
++# scripts/tpu/run_tpu.sh smoke|full : the command of scripts/loro_c4/llama_60m.sh on the TPU VM (per-device batch 128 x 4 accumulation, global 512; see SELECTION.md).
++# smoke adds caps only: --num_training_steps 520 --eval_every 500. Run from the repository root of the TPU VM checkout.
++TYPE=$1; cd "$(dirname "$0")/../.."; . ~/loro/venv/bin/activate
++export PYTHONUNBUFFERED=1 TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT=$HOME/loro/compile_cache; mkdir -p $HOME/loro/compile_cache
++CAP=""; [ "$TYPE" = smoke ] && CAP="--num_training_steps 520 --eval_every 500"
++rank=128; freq=500
++set -x
++CUDA_VISIBLE_DEVICES=0 torchrun --standalone --nproc_per_node 1 run_c4.py \
++    --single_gpu \
++    --model_config configs/llama_60m.json \
++    --dtype bfloat16 \
++    --batch_size 128 \
++    --total_batch_size 512 \
++    --num_training_steps 10000 \
++    --save_every 1000 \
++    --eval_every 1000 \
++    --lr 0.01 \
++    --scheduler "cosine_restart" \
++    --warmup_steps 1000 \
++    --min_lr_ratio 0.1 \
++    --cosine_restart_freq $freq \
++    --lr_adjust_steps -1000 \
++    --weight_decay 0 \
++    --optimizer loro_adamw \
++    --loro_refresh all \
++    --loro_refresh_freq $freq \
++    --loro_scope all \
++    --loro_init xavier \
++    --loro_attn_rank $rank \
++    --loro_mlp_rank $rank \
++    --loro_type loro \
++    --loro_freq $freq \
++    --loro_lr_scaler -1 $CAP

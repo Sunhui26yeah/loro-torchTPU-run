@@ -28,9 +28,25 @@ Both match the target hardware of the task.
 
 | Attempt | Type | Commit | PR | Issue | Outcome | Wall time (s) |
 |---|---|---|---|---|---|---|
+| 0 | setup | 759964c | - | #9 | fail: curl (92) truncated 3 C4 shards during download; fixed by a resumable re-download with size and gzip checks | 701 |
+| 1 | smoke | 2ea8b02 | #14 | #18 | fail: `ModuleNotFoundError: tensorly`; fixed by installing tensorly 0.8.1 in the TPU venv | 10 |
+| 2 | smoke | 5acbe5a | #35 | #38 | fail: TPU OOM on the bf16 logits [128, 255, 32000]; fixed by splitting each micro-batch into two token-weighted halves on the TPU | 335 |
+| 3 | smoke | 79d3c9c | #39 | #42 | completed (exit 0); smoke check S3/S4 failed because the GPU smoke reference spiked at steps 325-339; the user accepted it as the smoke stage | 1140 |
+| 4 | full | cbeab3b | #44 | - | **success**: exit 0, final validation PPL 34.44; passes SELECTION.md Amendment 2 (C1' 1.40% vs paper 33.96, C3' 0.0078 nats, C4) | 18158 |
 
 ## Excluded intervals (training runs, waits) for agent operation time (UTC)
 
+- 2026-12-30T17:34:19Z - 2026-12-30T17:46:00Z: attempt 0 (data download)
+- 2026-12-30T17:39:12Z - 2026-12-30T17:43:09Z: GPU smoke try 1 (OOM at batch 256)
+- 2026-12-30T17:44:14Z - 2026-12-30T18:12:18Z: GPU smoke run
+- 2026-12-30T17:56:09Z - 2026-12-30T17:56:19Z: attempt 1
+- 2026-12-30T21:03:39Z - 2026-12-30T23:38:02Z: GPU full try 1 (stopped)
+- 2026-12-30T21:08:18Z - 2026-12-30T21:13:53Z: attempt 2
+- 2026-12-30T21:18:04Z - 2026-12-30T21:37:04Z: attempt 3
+- 2026-12-30T22:21:26Z - 2026-12-31T03:24:04Z: attempt 4 (TPU full run)
+- 2026-12-30T23:38:05Z - 2026-12-31T01:00:13Z: GPU full rerun R2 (stopped)
+- 2026-12-31T01:00:33Z - 2026-12-31T01:42:14Z: GPU diagnostic diag_clip1
+- 2026-12-31T01:43Z - end: GPU full run R3
 - 2026-12-30T23:16:28Z - 2026-12-30T23:37:35Z: wait for the user's decision on the GPU divergence
 - 2026-12-30T21:40:21Z - 2026-12-30T22:03:55Z: wait for the user's decision on the smoke check
 - 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
