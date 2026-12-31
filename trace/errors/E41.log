@@ -1,0 +1,7 @@
+##### occurrence at 2026-12-31T07:25:40Z on local: python3 bin/curves.py ... (local)
+$ python3 bin/curves.py trace_local/raw_gpu/full_try1/results curves_test.pdf
+Traceback (most recent call last):
+  File "bin/curves.py", line 4, in <module>
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
