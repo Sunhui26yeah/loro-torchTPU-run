@@ -79,7 +79,7 @@ How they were resolved:
 - **Succeeded on retry:** E1, E11, E12, E16, E23, E36 (TPU zone out of capacity).
 - **Ignored as harmless notices:** E6–E8, E15, E17, E19–E22, E31, E33, E34. Each recurrence is commented on its issue.
 - **Closed without a fix:** E37, the GPU reference divergence. The reference must run the original code; it was handled by Amendment 2.
-- **Still open:** E42. gcloud needed an interactive re-login, so the GPU VM was powered off from inside, and its STOPPED state is not yet confirmed.
+- **E42 (resolved):** gcloud needed an interactive re-login, so the GPU VM was powered off from inside. At 2026-12-31T09:21:44Z gcloud worked again and showed issta-g2 TERMINATED and issta-v5e1 STOPPED.
 - **Outside any attempt:** 31 of the 42 started outside an attempt: setup, GPU runs, probes, tooling and reporting.
 
 ## Agent usage, time and cost
@@ -118,4 +118,4 @@ This figure is small because a GPU or TPU run was in progress almost continuousl
 - **Runs over 5 h:**
   - Attempt 4 took 5 h 02 m against an estimate of 4.6 h.
   - The GPU full runs took 6.4–6.8 h, which the user approved twice: option A, then "make the GPU run also finish".
-- **GPU VM not stopped with gcloud:** see E42 above.
+- **GPU VM not stopped with gcloud:** it was powered off from inside instead; see E42 above.

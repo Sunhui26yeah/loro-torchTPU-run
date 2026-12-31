@@ -64,4 +64,4 @@ Both match the target hardware of the task.
 - **Run time of the GPU full run (original code, R3, to completion):** 23,197 s (6 h 26 m 37 s).
 - Total over all TPU attempts (0-4): 20,344 s; this is not the run time of the experiment.
 - **GPU reference:** three GPU full runs of the original code were bit-identical and diverged at update steps 926-945 (#47). Diagnosis: no gradient clipping (`--grad_clipping 0.0`) near the end of warmup; the same command with `--grad_clipping 1.0` does not diverge (`trace/diag_clip1`).
-- **VMs:** TPU stopped with gcloud at 2026-12-31T03:31:03Z. GPU powered off from inside (`sudo shutdown -h now`) at about 08:12Z because gcloud needed an interactive re-login (E42, #52); its STOPPED state still has to be confirmed with gcloud after a login.
+- **VMs:** TPU stopped with gcloud at 2026-12-31T03:31:03Z. GPU powered off from inside (`sudo shutdown -h now`) at about 08:12Z because gcloud needed an interactive re-login (E42, #52); gcloud confirmed issta-g2 TERMINATED (stopped) and issta-v5e1 STOPPED at 2026-12-31T09:21:44Z.
