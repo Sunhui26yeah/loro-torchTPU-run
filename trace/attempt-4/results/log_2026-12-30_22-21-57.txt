@@ -1,0 +1,252 @@
+
+
+Experiment = loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+
+
+2026-12-30 22:21:59.676 | INFO     | __main__:main:316 - Global rank 0, local rank 0, device: 0
+2026-12-30 22:21:59.724 | INFO     | __main__:main:324 - Process group initialized
+Rank 0 using device tpu:0
+
+
+# CUDA visible devices: 0
+
+
+2026-12-30 22:21:59.724 | WARNING  | __main__:main:366 - 
+Wandb API key not found, skipping wandb initialization
+
+2026-12-30 22:21:59.724 | INFO     | __main__:main:369 - Using dist with rank 0 (only rank 0 will log)
+2026-12-30 22:21:59.724 | INFO     | __main__:main:370 - ****************************************
+2026-12-30 22:21:59.724 | INFO     | __main__:main:371 - Starting training with the arguments
+2026-12-30 22:21:59.724 | INFO     | __main__:main:373 - model_config                   configs/llama_60m.json
+2026-12-30 22:21:59.724 | INFO     | __main__:main:373 - use_hf_model                   False
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - continue_from                  None
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - batch_size                     128
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - gradient_accumulation          4
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - total_batch_size               512
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - max_length                     256
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - optimizer                      loro_adamw
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - lr                             0.01
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - scheduler                      cosine_restart
+2026-12-30 22:21:59.725 | INFO     | __main__:main:373 - cosine_restart_freq            500
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - cosine_restart_warmup          5
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - lr_jag_after_warmup            False
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - lr_adjust_steps                -1000
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - min_lr_ratio                   0.1
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - activation_checkpointing       False
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - weight_decay                   0.0
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - warmup_steps                   1000
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - eval_every                     1000
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - num_training_steps             10000
+2026-12-30 22:21:59.726 | INFO     | __main__:main:373 - max_train_tokens               None
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - save_every                     1000
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - save_ckpt                      False
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - save_dir                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - tags                           None
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - dtype                          bfloat16
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - workers                        8
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - seed                           0
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - name                           test
+2026-12-30 22:21:59.727 | INFO     | __main__:main:373 - grad_clipping                  0.0
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - beta1                          0.0
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - rank                           128
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - update_proj_gap                50
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - galore_scale                   1.0
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - proj_type                      std
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - loro_type                      loro
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - loro_freq                      500
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - loro_refresh                   all
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - loro_refresh_freq              500
+2026-12-30 22:21:59.728 | INFO     | __main__:main:373 - loro_attn_rank                 128
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - loro_mlp_rank                  128
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - loro_init                      xavier
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - loro_scope                     all
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - loro_lr_scaler                 -1
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - loro_mlp_dense                 False
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - single_gpu                     True
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - desc                           loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - timestamp                      2026-12-30_22-21-57
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - log_path                       checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1/log_2026-12-30_22-21-57.txt
+2026-12-30 22:21:59.729 | INFO     | __main__:main:373 - num_cuda                       0
+2026-12-30 22:21:59.730 | INFO     | __main__:main:374 - ****************************************
+2026-12-30 22:23:35.728 | INFO     | __main__:main:386 - Shuffling data with seed 42
+layer.0.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.0.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.0.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.0.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.1.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.1.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.1.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.1.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.2.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.2.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.2.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.2.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.3.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.3.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.3.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.3.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.4.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.4.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.4.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.4.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.5.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.5.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.5.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.5.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.6.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.6.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.6.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.6.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.7.self_attn.q_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.k_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.v_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.self_attn.o_proj: Linear(in_features=512, out_features=512, bias=False) --> LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+layer.7.mlp.gate_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+layer.7.mlp.down_proj: Linear(in_features=1376, out_features=512, bias=False) --> LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+layer.7.mlp.up_proj: Linear(in_features=512, out_features=1376, bias=False) --> LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+
+LowRankLinear modules are set successfully!
+Self-attention rank: 128, MLP rank: 128.
+Full param: 58.0736 M = 0.0580736 G
+Low-rank param: 42.770944 M = 0.042770944 G
+Cprs rate: 73.64955%
+
+2026-12-30 22:23:51.894 | INFO     | __main__:main:671 - 
+LlamaForCausalLM(
+  (model): LlamaModel(
+    (embed_tokens): Embedding(32000, 512, padding_idx=31999)
+    (layers): ModuleList(
+      (0-7): 8 x LlamaDecoderLayer(
+        (self_attn): LlamaAttention(
+          (q_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (k_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (v_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (o_proj): LowRankLinear(in_dim=512, out_dim=512, rank=128, init=xavier)
+          (rotary_emb): LlamaRotaryEmbedding()
+        )
+        (mlp): LlamaMLP(
+          (gate_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (down_proj): LowRankLinear(in_dim=1376, out_dim=512, rank=128, init=xavier)
+          (up_proj): LowRankLinear(in_dim=512, out_dim=1376, rank=128, init=xavier)
+          (act_fn): SiLUActivation()
+        )
+        (input_layernorm): LlamaRMSNorm()
+        (post_attention_layernorm): LlamaRMSNorm()
+      )
+    )
+    (norm): LlamaRMSNorm()
+  )
+  (lm_head): Linear(in_features=512, out_features=32000, bias=False)
+)
+
+2026-12-30 22:23:51.895 | INFO     | __main__:main:672 - Total params: 42.77M
+2026-12-30 22:23:51.895 | INFO     | __main__:main:675 - Trainable params: 42.77M
+2026-12-30 22:23:51.895 | INFO     | __main__:main:678 - Saving model to checkpoints/loro_adamw-c4/llama_60m-loro_adamw_loro_freq_500_r_attn128_mlp128_all_init_lrk_xavier_rs_-1_rfsh_all_500_lr_0.01_gc0.0_cosine_restart_cyc500_wp5_adj-1000_1000_0.1 every 1000 update steps
+Iter = 1, global step = 4, Total loss = 10.4375, lr = 0.001, Time = 33.67889666557312 sec, max_memory_GB = 12.85
+Iter = 2, global step = 8, Total loss = 10.125, lr = 0.0010086984631039297, Time = 1.649449348449707 sec, max_memory_GB = 13.01
+Iter = 3, global step = 12, Total loss = 9.625, lr = 0.0010173969262078592, Time = 21.58408761024475 sec, max_memory_GB = 13.01
+Iter = 4, global step = 16, Total loss = 9.1875, lr = 0.0010260953893117886, Time = 1.6855792999267578 sec, max_memory_GB = 13.01
+Iter = 5, global step = 20, Total loss = 8.75, lr = 0.0010347938524157183, Time = 21.32871675491333 sec, max_memory_GB = 13.01
+Iter = 6, global step = 24, Total loss = 8.375, lr = 0.0010434923155196478, Time = 1.3713088035583496 sec, max_memory_GB = 13.01
+Iter = 7, global step = 28, Total loss = 8.0625, lr = 0.0010521907786235774, Time = 17.507941484451294 sec, max_memory_GB = 13.01
+Iter = 8, global step = 32, Total loss = 7.84375, lr = 0.001060889241727507, Time = 1.377897024154663 sec, max_memory_GB = 13.01
+Iter = 9, global step = 36, Total loss = 7.65625, lr = 0.0010695877048314364, Time = 15.362451791763306 sec, max_memory_GB = 13.01
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 1000, global step = 4000, Total loss = 4.21875, lr = 0.009689764640825613, Time = 3.910959005355835 sec, max_memory_GB = 13.04
+2026-12-30 23:01:36.962 | INFO     | __main__:main:907 - Performing evaluation at step 1000
+2026-12-30 23:01:40.061 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 3.10 seconds
+2026-12-30 23:03:59.989 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 143.03 seconds
+2026-12-30 23:05:07.207 | INFO     | __main__:main:941 - Eval loss at step 1000: 4.2457356452941895
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 2000, global step = 8000, Total loss = 3.90625, lr = 0.009999999725844325, Time = 4.026329517364502 sec, max_memory_GB = 13.04
+2026-12-30 23:30:41.226 | INFO     | __main__:main:907 - Performing evaluation at step 2000
+2026-12-30 23:30:41.254 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-30 23:32:16.697 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 95.47 seconds
+2026-12-30 23:33:23.346 | INFO     | __main__:main:941 - Eval loss at step 2000: 3.980847120285034
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 3000, global step = 12000, Total loss = 3.8125, lr = 0.00972915377988844, Time = 4.096385955810547 sec, max_memory_GB = 13.04
+2026-12-30 23:59:22.401 | INFO     | __main__:main:907 - Performing evaluation at step 3000
+2026-12-30 23:59:22.429 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-30 23:59:22.442 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 00:00:29.282 | INFO     | __main__:main:941 - Eval loss at step 3000: 3.8590264320373535
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 4000, global step = 16000, Total loss = 3.8125, lr = 0.008948209472415671, Time = 4.07668924331665 sec, max_memory_GB = 13.04
+2026-12-31 00:26:56.517 | INFO     | __main__:main:907 - Performing evaluation at step 4000
+2026-12-31 00:26:56.547 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 00:26:56.560 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 00:28:03.090 | INFO     | __main__:main:941 - Eval loss at step 4000: 3.7775282859802246
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 5000, global step = 20000, Total loss = 3.671875, lr = 0.007751360212417713, Time = 4.027831792831421 sec, max_memory_GB = 13.04
+2026-12-31 00:54:56.661 | INFO     | __main__:main:907 - Performing evaluation at step 5000
+2026-12-31 00:54:56.689 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 00:54:56.703 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 00:56:03.519 | INFO     | __main__:main:941 - Eval loss at step 5000: 3.7175095081329346
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 6000, global step = 24000, Total loss = 3.75, lr = 0.006282963684264169, Time = 4.140716552734375 sec, max_memory_GB = 13.04
+2026-12-31 01:23:24.661 | INFO     | __main__:main:907 - Performing evaluation at step 6000
+2026-12-31 01:23:24.691 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 01:23:24.705 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 01:24:31.539 | INFO     | __main__:main:941 - Eval loss at step 6000: 3.663965940475464
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 7000, global step = 28000, Total loss = 3.734375, lr = 0.004720130180475064, Time = 4.148662805557251 sec, max_memory_GB = 13.04
+2026-12-31 01:52:18.032 | INFO     | __main__:main:907 - Performing evaluation at step 7000
+2026-12-31 01:52:18.060 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 01:52:18.074 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 01:53:24.936 | INFO     | __main__:main:941 - Eval loss at step 7000: 3.618680477142334
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 8000, global step = 32000, Total loss = 3.59375, lr = 0.003251360486573389, Time = 4.228619337081909 sec, max_memory_GB = 13.04
+2026-12-31 02:21:39.774 | INFO     | __main__:main:907 - Performing evaluation at step 8000
+2026-12-31 02:21:39.801 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 02:21:39.815 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 02:22:46.924 | INFO     | __main__:main:941 - Eval loss at step 8000: 3.580606698989868
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 9000, global step = 36000, Total loss = 3.59375, lr = 0.002053809904375731, Time = 4.0905396938323975 sec, max_memory_GB = 13.04
+2026-12-31 02:51:27.622 | INFO     | __main__:main:907 - Performing evaluation at step 9000
+2026-12-31 02:51:27.650 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 02:51:27.664 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 02:52:34.962 | INFO     | __main__:main:941 - Eval loss at step 9000: 3.552884817123413
+LORO optim states reset successfully.
+LORO optim states reset successfully.
+Iter = 10000, global step = 40000, Total loss = 3.46875, lr = 0.0012719207080593932, Time = 4.360471487045288 sec, max_memory_GB = 13.04
+2026-12-31 03:21:42.619 | INFO     | __main__:main:907 - Performing evaluation at step 10000
+2026-12-31 03:21:42.647 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 03:21:42.660 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 03:22:49.867 | INFO     | __main__:main:941 - Eval loss at step 10000: 3.5390822887420654
+2026-12-31 03:22:51.875 | INFO     | __main__:main:772 - Reached max number of update steps (f10000). Stopping training.
+Rank 0 stopping training.
+2026-12-31 03:22:52.707 | INFO     | __main__:main:985 - Training finished
+2026-12-31 03:22:52.707 | INFO     | __main__:main:1028 - Running final evaluation
+2026-12-31 03:22:52.914 | INFO     | __main__:evaluate_model:240 - Loaded validation dataset in 0.03 seconds
+2026-12-31 03:22:52.927 | INFO     | __main__:evaluate_model:260 - Eval set prepared in 0.04 seconds
+2026-12-31 03:24:00.076 | INFO     | __main__:main:1069 - Script finished successfully
+Rank 0 finished successfully

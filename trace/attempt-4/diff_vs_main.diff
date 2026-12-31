@@ -1,0 +1,43 @@
+diff --git a/MIGRATION_LOG.md b/MIGRATION_LOG.md
+index 6a1d5c3..a010435 100644
+--- a/MIGRATION_LOG.md
++++ b/MIGRATION_LOG.md
+@@ -17,6 +17,8 @@ Both match the target hardware of the task.
+ - 2026-12-30 18:20Z: smoke criterion S2 threshold corrected from 0.05 to 0.13 nats (two bf16 steps of the logged loss near 10.5) before any TPU result existed; found by a self-test of the comparison script on the GPU smoke log. The full-run criteria C1-C4 are unchanged.
+ - 2026-12-30 18:14Z: GPU full run estimated at 6.8 h (> 5 h); both VMs stopped and decision requested by email.
+ - 2026-12-30T21:00:48Z: user decision (in the session): option A, run the GPU full run as is (about 6.8 h, about $5.80).
++- 2026-12-30T21:40Z: attempt 3 completed but failed the smoke check (S3, S4) because of a loss spike in the GPU smoke reference at steps 325-339; evidence and options emailed (#42).
++- 2026-12-30T22:03:55Z: user decision (in the session): option 1, attempt 3 counts as passing the smoke stage; launch the TPU full run. Smoke and full criteria in SELECTION.md are unchanged.
+ 
+ ## Attempts
+ 
+@@ -25,5 +27,6 @@ Both match the target hardware of the task.
+ 
+ ## Excluded intervals (training runs, waits) for agent operation time (UTC)
+ 
++- 2026-12-30T21:40:21Z - 2026-12-30T22:03:55Z: wait for the user's decision on the smoke check
+ - 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
+ 
+diff --git a/trace/errors.jsonl b/trace/errors.jsonl
+index 36272f6..7011406 100644
+--- a/trace/errors.jsonl
++++ b/trace/errors.jsonl
+@@ -48,3 +48,4 @@
+ {"id": "E21", "utc": "2026-12-30T21:39:36Z", "host": "tpu", "phase": "migration", "attempt": 3, "command": "bash scripts/tpu/run_tpu.sh smoke  (at 79d3c9c)", "exit_code": 0, "error_first_line": "WARNING | __main__:main:323 - Wandb API key not found, skipping wandb initialization", "category": "env", "issue": 24, "occurrence": 3, "resolved_by": "same notice in attempt 3; no effect on results"}
+ {"id": "E31", "utc": "2026-12-30T21:39:40Z", "host": "tpu", "phase": "migration", "attempt": 3, "command": "bash scripts/tpu/run_tpu.sh smoke  (at 79d3c9c)", "exit_code": 0, "error_first_line": "UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower.", "category": "env", "issue": 34, "occurrence": 3, "resolved_by": "same notice in attempt 3; no effect on results"}
+ {"id": "E33", "utc": "2026-12-30T21:39:45Z", "host": "tpu", "phase": "migration", "attempt": 3, "command": "bash scripts/tpu/run_tpu.sh smoke  (at 79d3c9c)", "exit_code": 0, "error_first_line": "UserWarning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT environment variable is an experimental API", "category": "env", "issue": 37, "occurrence": 2, "resolved_by": "same notice in attempt 3; no effect on results"}
++{"id": "E36", "utc": "2026-12-30T22:07:56Z", "host": "local", "phase": "migration", "attempt": null, "command": "gcloud compute tpus tpu-vm start issta-v5e1 --zone=us-south1-a", "exit_code": 1, "error_first_line": "There is no more capacity in the zone \"us-south1-a\"; you can try in another zone where Cloud TPU Nodes are offered", "category": "infra", "issue": 43, "occurrence": 1, "resolved_by": "capacity returned; start succeeded on the 4th try at 2026-12-30T22:20:26Z (tries at 22:04:51, 22:07:47, 22:13:49 failed)"}
+diff --git a/trace/errors/E36.log b/trace/errors/E36.log
+new file mode 100644
+index 0000000..564402b
+--- /dev/null
++++ b/trace/errors/E36.log
+@@ -0,0 +1,8 @@
++##### occurrence at 2026-12-30T22:07:56Z on local: gcloud compute tpus tpu-vm start issta-v5e1 --zone=us-south1-a
++$ gcloud compute tpus tpu-vm start issta-v5e1 --zone=us-south1-a
++ERROR: (gcloud.compute.tpus.tpu-vm.start) {
++  "code": 8,
++  "message": "There is no more capacity in the zone \"us-south1-a\"; you can try in another zone where Cloud TPU Nodes are offered (see https://cloud.google.com/tpu/docs/regions)"
++}
++(first try 22:04:51Z exit=1; retry about 22:07Z same message)
++
