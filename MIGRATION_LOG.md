@@ -21,6 +21,8 @@ Both match the target hardware of the task.
 - 2026-12-30T22:03:55Z: user decision (in the session): option 1, attempt 3 counts as passing the smoke stage; launch the TPU full run. Smoke and full criteria in SELECTION.md are unchanged.
 - 2026-12-30T23:15Z: the GPU full reference run (original code) diverged at update steps 926-945 (#47); TPU attempt 4 healthy; options emailed.
 - 2026-12-30T23:37:35Z: user decision (in the session): "Rerun the GPU reference and try to find why. If still fail, compare tpu result with paper." The diverged run (try 1) is stopped and kept as `trace/gpu_full_try1`; the GPU full reference is rerun with the identical command; short diagnostic GPU runs may follow; the fallback criteria are written in SELECTION.md ("Amendment 2"). Recorded before any TPU final result exists (attempt 4 was at about update step 2000).
+- 2026-12-31T01:00Z: GPU rerun R2 was bit-identical to try 1 (same loss at every update step 1..2033) and failed the Amendment 2 test (eval loss 6.7933 at step 1000, 6.8853 at step 2000); stopped at step ~2030. Fallback criteria C1', C3', C4 apply. Diagnostic run `diag_clip1` (original code + `--grad_clipping 1.0`, stopped after update step 1100) started.
+- 2026-12-31T01:04:14Z: user request (in the session): "can you also make the GPU run also finish?" The original code saves no checkpoint with this command, so a third GPU full run (R3, identical command, from step 0, about 6.8 h, about $5.80) starts after `diag_clip1`; it becomes `trace/gpu_full` (R2 kept as `trace/gpu_full_r2`). The planned seed diagnostic is dropped. The verdict criteria are unchanged (Amendment 2).
 
 ## Attempts
 
