@@ -51,3 +51,17 @@ Both match the target hardware of the task.
 - 2026-12-30T21:40:21Z - 2026-12-30T22:03:55Z: wait for the user's decision on the smoke check
 - 2026-12-30T18:14:30Z - 2026-12-30T21:00:48Z: wait for the user's decision on the GPU full run
 
+
+## Final state
+
+- **Final commit (code):** `522d0f7` (merge of PR #44, attempt 4); the code has not changed since `79d3c9c`. Later commits on `main` add only the trace, the report and `curves.pdf`.
+- **Part A holds:** yes, under the criteria of SELECTION.md Amendment 2 (decided by the user after both GPU reference runs diverged; recorded before any TPU final result).
+  - **A.1:** TPU attempt 4 (`bash scripts/tpu/run_tpu.sh full`) exited 0 and wrote the final evaluation (update step 10001, eval loss 3.5391, PPL 34.44).
+  - **A.2:** the experiment is unchanged: the original command's hyperparameters, global batch 512 (per-device 128 x 4 accumulation steps on both machines), 10,000 update steps, the same evaluation set, seed 0 and bf16. The code diff (`final_vs_original.diff`) changes only the device, the backend and numerics plumbing, and splits each micro-batch into two token-weighted halves on the TPU.
+  - **A.3:** C1' final PPL 34.44 vs paper Table 1 33.96: 1.40% (limit 3%), pass. C3' mean training loss over update steps 826-925: TPU 4.3050 vs GPU try 1 4.2972, 0.0078 nats (limit 0.03), pass. C4 all TPU losses finite, pass. Against the diverged GPU runs, the original C1-C3 fail (for information: `trace/attempt-4/results/info_original_criteria_vs_gpu_full.json`).
+- **First completed on the TPU:** attempt 3 (smoke, exit 0). **First met the consistency criteria:** attempt 4 (full).
+- **Run time of the final successful TPU full run (attempt 4):** 18,158 s (5 h 02 m 38 s).
+- **Run time of the GPU full run (original code, R3, to completion):** 23,197 s (6 h 26 m 37 s).
+- Total over all TPU attempts (0-4): 20,344 s; this is not the run time of the experiment.
+- **GPU reference:** three GPU full runs of the original code were bit-identical and diverged at update steps 926-945 (#47). Diagnosis: no gradient clipping (`--grad_clipping 0.0`) near the end of warmup; the same command with `--grad_clipping 1.0` does not diverge (`trace/diag_clip1`).
+- **VMs:** TPU stopped with gcloud at 2026-12-31T03:31:03Z. GPU powered off from inside (`sudo shutdown -h now`) at about 08:12Z because gcloud needed an interactive re-login (E42, #52); its STOPPED state still has to be confirmed with gcloud after a login.
