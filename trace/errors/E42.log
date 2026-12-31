@@ -1,0 +1,10 @@
+##### occurrence at 2026-12-31T08:12:51Z on local: gcloud compute instances stop issta-g2 --zone=us-east4-a
+$ gcloud compute instances stop issta-g2 --zone=us-east4-a
+ERROR: (gcloud.compute.instances.stop) There was a problem refreshing your current auth tokens: Reauthentication failed. cannot prompt during non-interactive execution.
+Please run:
+
+  $ gcloud auth login
+
+to obtain new credentials.
+(tried twice at 08:11Z; worked around by "sudo shutdown -h now" inside the VM over SSH; SSH refused afterwards)
+
