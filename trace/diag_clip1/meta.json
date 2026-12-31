@@ -1,0 +1,11 @@
+{
+ "run": "gpu_diag_clip1",
+ "host": "issta-g2 (NVIDIA L4)",
+ "code": "LORO-main @ 4da57b6 (original)",
+ "start_utc": "2026-12-31T01:00:33Z",
+ "end_utc": "2026-12-31T01:42:14Z",
+ "exit_code": null,
+ "stopped_by_hand": true,
+ "note": "DIAGNOSTIC, not a reference: original code + --grad_clipping 1.0 (the only change). No divergence at steps 926-945; eval loss 4.2679 at step 1000 (TPU attempt 4: 4.2457). Stopped by hand at update step ~1035.",
+ "wall_time_s": 2501
+}

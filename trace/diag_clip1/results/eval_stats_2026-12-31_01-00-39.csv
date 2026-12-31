@@ -1,0 +1,2 @@
+global_step,update_step,eval_loss,eval_tokens,eval_time
+4000,1000,4.2679123878479,10021119,82.41941595077515
